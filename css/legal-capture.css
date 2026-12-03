@@ -5,7 +5,7 @@
 	box-sizing: border-box;
 	border-radius: 0;
 	background: transparent;
-	outline: 3px solid #74303b;
-	outline-offset: -3px;
+	outline: 2px solid var(--cm-capture);
+	outline-offset: -2px;
 	z-index: 9998;
 }

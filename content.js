@@ -121,7 +121,10 @@ spoofRating();
 const btn = document.createElement("button");
 btn.innerHTML = `<svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`;
 btn.title = "Fullscreen";
-btn.style.cssText = `position:fixed;top:15px;right:15px;z-index:9999;padding:8px 12px;font-size:16px;border-radius:6px;border:none;cursor:pointer;background-color:#2b2b2b;color:white;box-shadow:0 2px 6px rgba(0,0,0,0.3);`;
+btn.className = "martin-fullscreen";
+btn.type = "button";
+btn.setAttribute("aria-label", "Toggle fullscreen");
+
 btn.onclick = () => {
 	if (!document.fullscreenElement)
 		document.documentElement.requestFullscreen();
@@ -1091,11 +1094,13 @@ window.__CM?.onHrefChange(() => {
             right: 20px;
             top: 100px;
             width: 280px;
-            background: rgba(15, 15, 18, 0.95);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
+            background: var(--cm-surface);
+            border: 1px solid var(--cm-border);
+            border-radius: var(--cm-radius-panel);
+            box-shadow: none;
+            box-sizing: border-box;
             color: #fff;
-            font-family: 'Segoe UI', system-ui, sans-serif;
+            font-family: var(--cm-font);
             z-index: 999999;
             display: flex;
             flex-direction: column;
@@ -1104,22 +1109,23 @@ window.__CM?.onHrefChange(() => {
 
 		const header = document.createElement("div");
 		header.style.cssText = `
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--cm-raised);
             padding: 10px 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: grab;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid var(--cm-border);
         `;
 		header.innerHTML = `
-            <div style="font-weight: 700; font-size: 13px; letter-spacing: 1px; color: #00e5ff;">AI RISK ANALYZER</div>
-            <button id="mrp-target-btn" style="background: rgba(255,255,255,0.1); border:none; color:#fff; padding:3px 8px; border-radius:4px; cursor:pointer; font-size:11px;">T: OPP</button>
+            <div style="font-weight: 600; font-size: 13px; color: var(--cm-text);">Risk Analyzer</div>
+            <button id="mrp-target-btn" style="background: var(--cm-accent-soft); border: 1px solid var(--cm-accent-border); color: var(--cm-accent); padding:5px 8px; border-radius: var(--cm-radius-control); cursor:pointer; font-size:11px;">T: OPP</button>
         `;
 
 		const body = document.createElement("div");
 		body.id = "mrp-body";
 		body.style.padding = "15px";
+		body.setAttribute("aria-live", "polite");
 
 		panelEl.appendChild(header);
 		panelEl.appendChild(body);
@@ -1170,7 +1176,7 @@ window.__CM?.onHrefChange(() => {
 		panelEl.style.display = "flex";
 		const body = panelEl.querySelector("#mrp-body");
 		body.innerHTML = `
-            <div style="text-align: center; color: #888; font-size: 13px; padding: 20px 0;">
+            <div style="text-align: center; color: var(--cm-muted); font-size: 13px; padding: 20px 0;">
                 <div>gang ph�n t�ch <b>${username}</b>...</div>
                 <div style="font-size: 10px; margin-top: 5px;">Retrieving API data...</div>
             </div>
@@ -1181,8 +1187,10 @@ window.__CM?.onHrefChange(() => {
 		buildUI();
 		panelEl.style.display = "flex";
 		const body = panelEl.querySelector("#mrp-body");
-		body.innerHTML = `<div style="color: #ef4444; font-size: 12px; text-align: center;">${msg}</div>`;
-		body.innerHTML = `<div style="color: #ef4444; font-size: 13px; font-weight: 600; padding: 20px; text-align: center;">${msg}</div>`;
+		const notice = document.createElement("p");
+		notice.className = "martin-risk-error";
+		notice.textContent = msg;
+		body.replaceChildren(notice);
 	}
 
 	function renderPanel(username, score, stats) {
@@ -1191,32 +1199,32 @@ window.__CM?.onHrefChange(() => {
 		body.innerHTML = `
             <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
                 <div>
-                    <div style="font-weight: 800; font-size: 16px;">${username}</div>
-                    <div style="font-size: 11px; color: #aaa;">${stats.mode.toUpperCase()} - ${stats.rating} ELO</div>
+                    <div style="font-weight: 500; font-size: 14px;">${username}</div>
+                    <div style="font-size: 11px; color: var(--cm-secondary);">${stats.mode.toUpperCase()} - ${stats.rating} ELO</div>
                 </div>
                 <div style="text-align: center;">
-                    <div style="font-size: 26px; font-weight: 900; color: ${color}; text-shadow: 0 0 10px ${color}80;">${score}</div>
-                    <div style="font-size: 9px; color: #888; letter-spacing: 1px;">RISK IDX</div>
+                    <div style="font-size: 22px; font-weight: 500; color: ${color};">${score}</div>
+                    <div style="font-size: 9px; color: var(--cm-muted); letter-spacing: 1px;">RISK IDX</div>
                 </div>
             </div>
             
-            <div style="display:flex; flex-direction: column; gap: 8px; font-size: 12px; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <div style="display:flex; flex-direction: column; gap: 8px; font-size: 12px; border-top: 1px solid var(--cm-border); padding-top: 8px;">
                 <div style="display:flex; justify-content: space-between;">
-                    <span style="color:#aaa;">Overall Win Rate:</span>
+                    <span style="color: var(--cm-secondary);">Overall Win Rate:</span>
                     <span style="font-weight:600;">${stats.owr}%</span>
                 </div>
                 <div style="display:flex; justify-content: space-between;">
-                    <span style="color:#aaa;">Recent Win Rate (2m):</span>
+                    <span style="color: var(--cm-secondary);">Recent Win Rate (2m):</span>
                     <span style="font-weight:600;">${stats.rwr}%</span>
                 </div>
                 <div style="display:flex; justify-content: space-between;">
-                    <span style="color:#aaa;">Avg Accuracy:</span>
+                    <span style="color: var(--cm-secondary);">Avg Accuracy:</span>
                     <span style="font-weight:600; color: ${stats.acc !== "N/A" && parseFloat(stats.acc) > stats.thresh ? "#ef4444" : "#fff"}">${stats.acc}</span>
                 </div>
-                <div style="font-size: 10px; color:#555; text-align: right;">Threshold: ${stats.thresh}%</div>
+                <div style="font-size: 10px; color: var(--cm-muted); text-align: right;">Threshold: ${stats.thresh}%</div>
             </div>
 
-            <div style="font-size: 9px; color: #666; margin-top: 12px; text-align: center; line-height: 1.4;">
+            <div style="font-size: 9px; color: var(--cm-muted); margin-top: 12px; text-align: center; line-height: 1.4;">
                 Disclaimer: g�y ch? l� ch? s? r?i ro (Risk Index) u?c t�nh b?ng thu?t to�n n?i b?. Kh�ng ph?i b?ng ch?ng gian l?n.
             </div>
         `;
@@ -1556,24 +1564,22 @@ function applyTheme(boardValue, pieceValue) {
         left: auto;
         top: auto;
         z-index: 99990;
-        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        font-family: var(--cm-font);
         user-select: none;
         -webkit-user-select: none;
         touch-action: none;
-        transition: opacity 0.2s ease;
+        transition: opacity var(--cm-motion);
     }
 
     #martin-mirror-board.hidden { opacity: 0; pointer-events: none; }
 
-    /* ===== SHELL (glassmorphism t?i gi?n) ===== */
+    /* Mirror Board panel */
     #mmb-shell {
         position: relative;
-        background: rgba(12, 12, 16, 0.62);
-        -webkit-backdrop-filter: blur(14px) saturate(140%);
-        backdrop-filter: blur(14px) saturate(140%);
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 16px;
-        box-shadow: 0 12px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+        background: var(--cm-surface);
+        border: 1px solid var(--cm-border);
+        border-radius: var(--cm-radius-panel);
+        box-shadow: none;
     }
 
     /* ===== HEADER (r�t g?n, tinh t?) ===== */
@@ -1581,19 +1587,17 @@ function applyTheme(boardValue, pieceValue) {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 6px 10px;
-        border-bottom: 1px solid rgba(255,255,255,0.06);
+        padding: 4px 8px;
+        border-bottom: 1px solid var(--cm-border);
         cursor: grab;
     }
     #mmb-header:active { cursor: grabbing; }
 
     #mmb-title {
-        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        font-family: var(--cm-font);
         font-weight: 500;
-        font-size: 10px;
-        letter-spacing: 1.8px;
-        text-transform: uppercase;
-        color: #8f8f96;
+        font-size: 12px;
+        color: var(--cm-text);
     }
 
     #mmb-header-actions {
@@ -1601,26 +1605,25 @@ function applyTheme(boardValue, pieceValue) {
         gap: 4px;
     }
 
-    .mmb-btn {
-        width: 20px; height: 20px;
+    #martin-mirror-board .mmb-btn {
+        width: 26px; height: 26px; padding: 0;
         background: transparent;
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 4px;
-        color: #8f8f96;
-        font-size: 10px;
+        border: 0;
+        border-radius: var(--cm-radius-control);
+        color: var(--cm-secondary);
+        font-size: 14px;
         cursor: pointer;
         display: flex; align-items: center; justify-content: center;
-        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        transition: background-color var(--cm-motion), color var(--cm-motion);
     }
-    .mmb-btn:hover {
-        background: rgba(255,255,255,0.08);
-        border-color: rgba(255,255,255,0.22);
-        color: #d0d0d5;
+    #martin-mirror-board .mmb-btn:hover {
+        background: var(--cm-hover);
+        color: var(--cm-text);
     }
 
     /* ===== BOARD AREA (k�ch thu?c do JS d?t, lu�n vu�ng) ===== */
     #mmb-body {
-        padding: 10px 10px 8px;
+        padding: 8px;
     }
     #mmb-body.collapsed {
         height: 0;
@@ -1659,36 +1662,29 @@ function applyTheme(boardValue, pieceValue) {
         bottom: 5px;
         width: 12px;
         height: 12px;
-        border-right: 2px solid rgba(255,255,255,0.75);
-        border-bottom: 2px solid rgba(255,255,255,0.75);
+        border-right: 1px solid var(--cm-muted);
+        border-bottom: 1px solid var(--cm-muted);
         border-radius: 0 0 3px 0;
-        transition: border-color 0.15s ease;
-    }
-    #mmb-resize-handle:hover::before {
-        border-color: rgba(167,139,250,0.95);
-    }
-        border-radius: 0 0 4px 0;
-        transition: border-color 0.15s ease;
+        transition: border-color var(--cm-motion);
     }
     #mmb-resize-handle:hover::before,
     #mmb-resize-handle:active::before {
-        border-color: rgba(255,255,255,0.80);
+        border-color: var(--cm-text);
     }
 
     /* ===== TACTICAL LEGEND ===== */
     #mmb-legend {
         display: flex;
         gap: 8px;
-        padding: 6px 12px 2px;
+        padding: 4px 0 0;
         flex-wrap: wrap;
     }
     .mmb-legend-item {
         display: flex;
         align-items: center;
         gap: 4px;
-        font-size: 9px;
-        color: rgba(255,255,255,0.30);
-        letter-spacing: 0.5px;
+        font-size: 10px;
+        color: var(--cm-secondary);
     }
     .mmb-legend-dot {
         width: 7px; height: 7px;
@@ -1701,11 +1697,10 @@ function applyTheme(boardValue, pieceValue) {
 
     /* ===== STATUS BAR ===== */
     #mmb-status {
-        padding: 2px 12px 8px;
+        padding: 0 24px 8px 8px;
         font-family: Consolas, monospace;
         font-size: 9px;
-        color: rgba(255,255,255,0.25);
-        letter-spacing: 0.8px;
+        color: var(--cm-muted);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -1715,7 +1710,7 @@ function applyTheme(boardValue, pieceValue) {
     #mmb-pulse {
         width: 6px; height: 6px;
         border-radius: 50%;
-        background: rgba(116,196,146,0.9);
+        background: var(--cm-accent);
         flex-shrink: 0;
     }
     #mmb-pulse.stale {
@@ -1725,12 +1720,9 @@ function applyTheme(boardValue, pieceValue) {
     /* ===== FLIP INDICATOR ===== */
     #mmb-flip-badge {
         font-size: 9px;
-        letter-spacing: 1px;
-        background: transparent;
-        color: rgba(255,255,255,0.28);
-        padding: 1px 5px;
-        border: 1px solid rgba(255,255,255,0.06);
-        border-radius: 4px;
+        align-self: center;
+        color: var(--cm-muted);
+        padding: 0 4px;
     }
     `;
 	document.head.appendChild(style);
@@ -1751,7 +1743,6 @@ function applyTheme(boardValue, pieceValue) {
 		p: "bp",
 	};
 	const PIECE_IMGS = {};
-	let piecesLoaded = false;
 
 	function preloadPieces() {
 		return Promise.all(
@@ -1776,7 +1767,6 @@ function applyTheme(boardValue, pieceValue) {
 					}),
 			),
 		).then(() => {
-			piecesLoaded = true;
 			console.log(
 				"[Mirror] Pieces loaded:",
 				Object.keys(PIECE_IMGS).length,
@@ -1918,7 +1908,7 @@ function applyTheme(boardValue, pieceValue) {
 				const sq = String.fromCharCode(97 + fi) + (8 - ri);
 
 				// Lu�n d�ng m�u g?c, kh�ng t� theo tactical
-				let baseColor = isLight ? "#ebecd0" : "#779556";
+				const baseColor = isLight ? "#d9d8cf" : "#7e8173";
 
 				ctx.fillStyle = baseColor;
 				ctx.fillRect(
@@ -1980,6 +1970,7 @@ function applyTheme(boardValue, pieceValue) {
 		// Draw pieces � counter-rotate each glyph so it reads upright
 		ctx.textAlign = "center";
 		ctx.textBaseline = "middle";
+		ctx.font = `${Math.round(cellSize * 0.82)}px "Segoe UI Symbol", serif`;
 
 		for (let ri = 0; ri < 8; ri++) {
 			for (let fi = 0; fi < 8; fi++) {
@@ -1987,7 +1978,6 @@ function applyTheme(boardValue, pieceValue) {
 				if (!piece) continue;
 
 				const img = PIECE_IMGS[piece];
-				if (!img) continue;
 
 				const cx = fi * cellSize + cellSize / 2;
 				const cy = ri * cellSize + cellSize / 2;
@@ -1999,20 +1989,33 @@ function applyTheme(boardValue, pieceValue) {
 				const realX = blackPerspective ? SIZE - cx : cx;
 				const realY = blackPerspective ? SIZE - cy : cy;
 
-				ctx.drawImage(
-					img,
-					realX - cellSize / 2 + pad,
-					realY - cellSize / 2 + pad,
-					cellSize - pad * 2,
-					cellSize - pad * 2,
-				);
+				if (img) {
+					ctx.drawImage(
+						img,
+						realX - cellSize / 2 + pad,
+						realY - cellSize / 2 + pad,
+						cellSize - pad * 2,
+						cellSize - pad * 2,
+					);
+				} else {
+					const type = "kqrbnp".indexOf(piece.toLowerCase());
+					if (type !== -1) {
+						const glyph = String.fromCodePoint(0x265a + type);
+						const white = piece === piece.toUpperCase();
+						ctx.fillStyle = white ? "#f7f5ef" : "#20201e";
+						ctx.strokeStyle = white ? "#34332e" : "#c6c5bb";
+						ctx.lineWidth = 1.5;
+						ctx.strokeText(glyph, realX, realY);
+						ctx.fillText(glyph, realX, realY);
+					}
+				}
 
 				ctx.restore();
 			}
 		}
 
 		ctx.font = `${Math.round(cellSize * 0.2)}px 'Share Tech Mono', monospace`;
-		ctx.fillStyle = "rgba(57,255,20,0.25)";
+		ctx.fillStyle = "rgba(24,24,22,0.7)";
 		for (let i = 0; i < 8; i++) {
 			if (blackPerspective) {
 				const file = String.fromCharCode(97 + i);
@@ -2055,12 +2058,12 @@ function applyTheme(boardValue, pieceValue) {
                 <div id="mmb-header">
                     <div style="display:flex;align-items:center;gap:8px">
                         <div id="mmb-pulse"></div>
-                        <span id="mmb-title">MIRROR BOARD</span>
+                        <span id="mmb-title">Mirror Board</span>
                     </div>
                     <div id="mmb-header-actions">
                         <div id="mmb-flip-badge">?</div>
-                        <div class="mmb-btn" id="mmb-toggle-btn" title="Thu g?n/M? r?ng">?</div>
-                        <div class="mmb-btn" id="mmb-close-btn" title="g�ng">?</div>
+                        <button type="button" class="mmb-btn" id="mmb-toggle-btn" aria-controls="mmb-body" aria-expanded="true" title="Collapse or expand mirror board" aria-label="Collapse or expand mirror board">&minus;</button>
+                        <button type="button" class="mmb-btn" id="mmb-close-btn" title="Close mirror board" aria-label="Close mirror board">&times;</button>
                     </div>
                 </div>
                 <div id="mmb-body">
@@ -2082,7 +2085,7 @@ function applyTheme(boardValue, pieceValue) {
                         </div>
                     </div>
                 </div>
-                <div id="mmb-status">WAITING FOR FEN...</div>
+                <div id="mmb-status">Waiting for position</div>
                 <div id="mmb-resize-handle" title="K�o d? ph�ng to/thu nh?"></div>
             </div>
         `;
@@ -2215,7 +2218,8 @@ function applyTheme(boardValue, pieceValue) {
 				const body = mirrorEl.querySelector("#mmb-body");
 				const btn = mirrorEl.querySelector("#mmb-toggle-btn");
 				body.classList.toggle("collapsed", isMinimized);
-				btn.textContent = isMinimized ? "?" : "?";
+				btn.textContent = isMinimized ? "+" : "\u2212";
+				btn.setAttribute("aria-expanded", String(!isMinimized));
 			});
 	}
 
@@ -2363,7 +2367,10 @@ function applyTheme(boardValue, pieceValue) {
 
 		if (!fenRaw) {
 			if (pulse) pulse.classList.add("stale");
-			if (status) status.textContent = "NO GAME DETECTED";
+			if (status) {
+				status.textContent = "No game detected";
+				status.removeAttribute("title");
+			}
 			return;
 		}
 
@@ -2389,15 +2396,14 @@ function applyTheme(boardValue, pieceValue) {
 		lastAppliedSize = boardSize;
 
 		if (pulse) pulse.classList.remove("stale");
-		if (status) status.textContent = fenRaw.substring(0, 38) + "�";
+		if (status) {
+			status.textContent = fenRaw;
+			status.title = fenRaw;
+		}
 
 		const opponentColor = getOpponentColor(currentBoard);
-		const isOpponentBlack = opponentColor === "b";
 		if (badge) {
 			badge.textContent = opponentColor.toUpperCase();
-			badge.style.color = isOpponentBlack
-				? "rgba(200,150,255,0.5)"
-				: "rgba(200,200,200,0.35)";
 		}
 
 		if (canvas) drawBoard(canvas, fenRaw, currentBoard);
@@ -2407,7 +2413,10 @@ function applyTheme(boardValue, pieceValue) {
 	function startFenObserver() {
 		if (!piecesLoadPromise) {
 			piecesLoadPromise = preloadPieces().then(() => {
-				if (enabled) updateMirrorBoard();
+				if (enabled) {
+					lastRenderedFen = null;
+					updateMirrorBoard();
+				}
 			});
 		}
 		if (!mirrorPageObs && document.body) {
@@ -3062,8 +3071,8 @@ function applyPieceScale(scale) {
         box-sizing: border-box;
         border-radius: 0;
         background: transparent;
-        outline: 3px solid rgba(255, 204, 0, 0.95);
-        outline-offset: -3px;
+        outline: 2px solid var(--cm-warning);
+        outline-offset: -2px;
     }
     `;
 	document.head.appendChild(style);
@@ -3233,8 +3242,8 @@ function applyPieceScale(scale) {
         box-sizing: border-box;
         border-radius: 0;
         background: transparent;
-        outline: 3px solid #74303b;
-        outline-offset: -3px;
+        outline: 2px solid var(--cm-capture);
+        outline-offset: -2px;
         z-index: 9998;
     }
     `;
@@ -3637,24 +3646,22 @@ function applyPieceScale(scale) {
 
         font-size: 14px !important;
         font-weight: 500 !important;
-        letter-spacing: 0.08em !important;
+        letter-spacing: 0.015em !important;
         line-height: 1.2 !important;
 
-        color: rgba(255,255,255,.88) !important;
-
-        background: rgba(255,255,255,.04) !important;
-        border: 1px solid rgba(255,255,255,.06) !important;
-
-        border-radius: 6px !important;
+        color: var(--cm-text) !important;
+        background: var(--cm-surface) !important;
+        border: 1px solid var(--cm-border) !important;
+        border-radius: var(--cm-radius-control) !important;
 
         transition:
-            background .15s ease,
-            border-color .15s ease;
+            background-color var(--cm-motion),
+            border-color var(--cm-motion);
     }
 
     .eco-opening-name:hover {
-        background: rgba(255,255,255,.06) !important;
-        border-color: rgba(255,255,255,.10) !important;
+        background: var(--cm-hover) !important;
+        border-color: var(--cm-control-border) !important;
     }
 
     .eco-opening-name::before {
@@ -4141,7 +4148,7 @@ function applyPieceScale(scale) {
 		if (isSpecial) {
 			badge.style.setProperty(
 				"background",
-				"linear-gradient(45deg, #ffcc00, #ff9500)",
+				"#c1aa7b",
 				"important",
 			);
 			badge.style.setProperty("color", "#000000", "important");
@@ -4537,8 +4544,8 @@ function applyPieceScale(scale) {
 					icon.style.transition = "none";
 					icon.style.background =
 						delta >= 0
-							? "rgba(57,255,20,0.35)"
-							: "rgba(255,60,60,0.3)";
+							? "var(--cm-accent-soft)"
+							: "var(--cm-danger-soft)";
 					setTimeout(() => {
 						if (icon) icon.style.background = "";
 						if (icon) icon.style.transition = "";
@@ -4669,15 +4676,15 @@ function applyPieceScale(scale) {
 		hudEl = document.createElement("div");
 		hudEl.id = "martin-session-hud";
 		hudEl.innerHTML = `
-        <div id="msh-icon">??</div>
+        <button type="button" id="msh-icon" aria-label="Session statistics" aria-controls="msh-panel" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19h14M7 15v-3m5 3V8m5 7V5"/></svg></button>
         <div id="msh-panel">
             <div id="msh-header">
-                <div id="msh-title">SESSION PROFIT</div>
+                <div id="msh-title">Session statistics</div>
                 <div id="msh-date">${TODAY}</div>
             </div>
             <div id="msh-profit-big">
                 <div id="msh-profit-label">TODAY'S ELO GAIN</div>
-                <div id="msh-profit-value zero">?</div>
+                <div id="msh-profit-value" class="zero">?</div>
             </div>
             <table id="msh-table">
                 <thead>
@@ -4693,22 +4700,23 @@ function applyPieceScale(scale) {
             <div id="msh-footer">
                 <span id="msh-streak" class="none"></span>
                 <span id="msh-total-games">0 games today</span>
-                <span id="msh-reset-btn">? Reset</span>
+                <button type="button" id="msh-reset-btn">Reset</button>
             </div>
         </div>`;
 		document.body.appendChild(hudEl);
 
 		// Toggle panel
 		hudEl.querySelector("#msh-icon").addEventListener("click", () => {
-			hudEl.querySelector("#msh-panel").classList.toggle("visible");
+			const open = hudEl.querySelector("#msh-panel").classList.toggle("visible");
+			hudEl.querySelector("#msh-icon").setAttribute("aria-expanded", String(open));
 		});
 
 		// Close on outside click
 		document.addEventListener("click", (e) => {
-			if (!hudEl?.contains(e.target))
-				hudEl?.querySelector("#msh-panel")?.classList.remove(
-					"visible",
-				);
+			if (hudEl && !hudEl.contains(e.target)) {
+				hudEl.querySelector("#msh-panel").classList.remove("visible");
+				hudEl.querySelector("#msh-icon").setAttribute("aria-expanded", "false");
+			}
 		});
 
 		// Reset
@@ -4784,13 +4792,13 @@ function applyPieceScale(scale) {
                     <td>${label}</td>
                     <td class="${cls}">${deltaStr}</td>
                     <td style="font-size:12px">
-                        <span style="color:#4ade80">${d.w}W</span>
-                        <span style="color:#555">/</span>
-                        <span style="color:#facc15">${d.d}D</span>
-                        <span style="color:#555">/</span>
-                        <span style="color:#f87171">${d.l}L</span>
+                        <span style="color:var(--cm-accent)">${d.w}W</span>
+                        <span style="color:var(--cm-secondary)">/</span>
+                        <span style="color:var(--cm-warning)">${d.d}D</span>
+                        <span style="color:var(--cm-secondary)">/</span>
+                        <span style="color:var(--cm-danger)">${d.l}L</span>
                     </td>
-                    <td style="color:#555">${d.count}</td>
+                    <td style="color:var(--cm-secondary)">${d.count}</td>
                 </tr>`;
 			}).join("");
 		}
@@ -4807,8 +4815,7 @@ function applyPieceScale(scale) {
 				streakEl.className = "none";
 				streakEl.textContent = "";
 			} else {
-				const emoji = streak.type === "win" ? "??" : "??";
-				streakEl.textContent = `${emoji} ${streak.count} ${streak.type} streak`;
+				streakEl.textContent = `${streak.count} ${streak.type} streak`;
 				streakEl.className =
 					streak.type === "win"
 						? "win-streak"
@@ -4819,21 +4826,11 @@ function applyPieceScale(scale) {
 		// Update icon v?i s? ELO
 		const iconEl = hudEl.querySelector("#msh-icon");
 		if (iconEl && total > 0) {
-			iconEl.style.fontSize = "13px";
-			iconEl.style.fontFamily = "'Rajdhani', sans-serif";
-			iconEl.style.fontWeight = "700";
-			iconEl.style.letterSpacing = "0.5px";
-			iconEl.style.color =
-				profit > 0
-					? "#39ff14"
-					: profit < 0
-						? "#ff5555"
-						: "#888";
+			iconEl.dataset.tone = profit > 0 ? "positive" : profit < 0 ? "negative" : "neutral";
 			iconEl.textContent = (profit > 0 ? "+" : "") + profit;
 		} else if (iconEl && total === 0) {
-			iconEl.style.fontSize = "20px";
-			iconEl.style.color = "";
-			iconEl.textContent = "??";
+			delete iconEl.dataset.tone;
+			iconEl.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19h14M7 15v-3m5 3V8m5 7V5"/></svg>`;
 		}
 	}
 

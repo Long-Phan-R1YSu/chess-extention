@@ -2,9 +2,9 @@
 .martin-large-clock [data-cy="clock-top"] .clock-time-monospace,
 .martin-large-clock [data-cy="clock-bottom"] .clock-time-monospace {
 	font-size: clamp(1.5rem, 3vw, 2.75rem) !important;
-	font-weight: 700 !important;
+	font-weight: 500 !important;
 	line-height: 1 !important;
 	font-variant-numeric: tabular-nums !important;
-	font-family: Segoe UI, Arial, sans-serif !important;
+	font-family: var(--cm-font) !important;
 	white-space: nowrap !important;
 }

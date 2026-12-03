@@ -1,4 +1,4 @@
 .martin-check-injected {
-	background-color: rgba(204, 0, 0, 0.35) !important;
-	outline: 2px solid #ff4444 !important;
+	background-color: rgb(153 32 43 / 38%) !important;
+	outline: 2px solid var(--cm-danger) !important;
 }

@@ -229,16 +229,7 @@ const CLOCK_TEXT_SELECTORS = {
 	}
 
 
-	function installIntelligenceStyles() {
-		if (document.getElementById("cm-intel-polish")) return;
-		const style = document.createElement("style");
-		style.id = "cm-intel-polish";
-		style.textContent = "\n/* ChessModder Opponent Intelligence — compact premium UI */\n.martin-opponent-intelligence {\n  --intel-panel-width: 390px;\n  box-sizing: border-box !important;\n  max-width: calc(100vw - 16px) !important;\n  max-height: min(680px, calc(100vh - 24px)) !important;\n  overflow: hidden !important;\n  display: flex !important;\n  flex-direction: column !important;\n  padding: 0 !important;\n  background: #17191e !important;\n  color: #e8eaf0 !important;\n  border: 1px solid #34363f !important;\n  border-radius: 14px !important;\n  box-shadow: 0 18px 55px #0009, 0 3px 12px #0006 !important;\n  font: 12px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif !important;\n  z-index: 2147483640 !important;\n}\n.martin-opponent-intelligence[hidden] { display: none !important; }\n.martin-opponent-intelligence *, .martin-opponent-intelligence *::before { box-sizing: border-box !important; }\n.martin-opponent-intelligence > header {\n  display: flex !important; align-items: center !important; gap: 8px !important;\n  padding: 13px 15px !important; min-height: 52px !important;\n  background: #1e2027 !important; border-bottom: 1px solid #333640 !important;\n  flex-shrink: 0 !important;\n}\n.martin-opponent-intelligence > header > span:first-child {\n  font-size: 14px !important; font-weight: 750 !important; letter-spacing: -.2px !important;\n  color: #f5f5f7 !important; flex: 1 !important;\n}\n.martin-opponent-intelligence .martin-intel-status { font-size: 10px !important; color: #a7abb5 !important; }\n.martin-opponent-intelligence .martin-intel-close {\n  width: 27px !important; height: 27px !important; padding: 0 !important;\n  border: 1px solid #40434c !important; border-radius: 7px !important;\n  background: #292b33 !important; color: #c9ccd5 !important;\n  font-size: 19px !important; line-height: 1 !important; cursor: pointer !important;\n}\n.martin-opponent-intelligence .martin-intel-close:hover { background: #74303b !important; color: white !important; }\n.martin-opponent-intelligence .martin-intel-content {\n  min-height: 0 !important; overflow-y: auto !important; overflow-x: hidden !important;\n  padding: 12px !important; display: flex !important; flex-direction: column !important;\n  gap: 10px !important; scrollbar-width: thin !important; scrollbar-color: #494c56 transparent !important;\n}\n.martin-opponent-intelligence .martin-intel-section {\n  margin: 0 !important; padding: 11px 12px !important; border-radius: 10px !important;\n  border: 1px solid #32353e !important; background: #202229 !important;\n  display: flex !important; flex-direction: column !important; gap: 0 !important;\n}\n.martin-opponent-intelligence .martin-intel-section h4 {\n  margin: 0 0 7px !important; padding: 0 0 8px !important;\n  border-bottom: 1px solid #353841 !important;\n  font-size: 10px !important; font-weight: 750 !important;\n  color: #b6a0a6 !important; letter-spacing: 1.1px !important;\n}\n.martin-opponent-intelligence .martin-intel-line {\n  display: flex !important; justify-content: space-between !important; align-items: center !important;\n  gap: 10px !important; padding: 5px 0 !important; min-height: 28px !important;\n  background: transparent !important; border: 0 !important;\n}\n.martin-opponent-intelligence .martin-intel-line > span:first-child {\n  display: inline-flex !important; align-items: center !important; gap: 7px !important;\n  min-width: 0 !important; color: #c4c7d0 !important; font-size: 11.5px !important;\n}\n.martin-opponent-intelligence .martin-intel-line > span:last-child {\n  text-align: right !important; font-size: 11.5px !important; color: #f0f0f3 !important;\n  font-variant-numeric: tabular-nums !important; overflow-wrap: anywhere !important;\n}\n.martin-opponent-intelligence .martin-intel-mode-icon {\n  width: 17px !important; height: 17px !important; object-fit: contain !important;\n  flex-shrink: 0 !important;\n}\n.martin-opponent-intelligence .martin-intel-rating-values { display: flex !important; align-items: baseline !important; gap: 5px !important; }\n.martin-opponent-intelligence .martin-intel-rating-current { font-weight: 800 !important; color: #f4f4f7 !important; font-size: 14px !important; }\n.martin-opponent-intelligence .martin-intel-highlight { color: #c8a5ad !important; }\n.martin-opponent-intelligence .martin-intel-value-unavailable { color: #777c89 !important; }\n.martin-opponent-intelligence .martin-intel-section a {\n  display: inline-flex !important; align-self: flex-start !important; margin: 5px 0 2px !important;\n  color: #e6a5b1 !important; font-size: 11px !important; text-decoration: none !important;\n}\n.martin-opponent-intelligence .martin-intel-section a:hover { text-decoration: underline !important; }\n.martin-opponent-intelligence .martin-intel-message { margin: 0 !important; color: #c3c6ce !important; font-size: 12px !important; }\n.martin-opponent-intelligence .martin-intel-record { display: flex !important; gap: 7px !important; justify-content: flex-end !important; flex-wrap: wrap !important; }\n.martin-opponent-intelligence .martin-intel-record > span { font-size: 10px !important; color: #b9bec8 !important; }\n.martin-opponent-intelligence .martin-intel-record b { font-size: 11px !important; color: #f1f2f5 !important; }\n.martin-opponent-intelligence .martin-intel-record .wins b { color: #83c78a !important; }\n.martin-opponent-intelligence .martin-intel-record .losses b { color: #e58a88 !important; }\n.martin-opponent-intelligence .martin-intel-record .draws b { color: #e5b86a !important; }\n@media (max-width: 430px) {\n  .martin-opponent-intelligence { --intel-panel-width: 350px; }\n  .martin-opponent-intelligence .martin-intel-content { padding: 9px !important; }\n}\n";
-		(document.head || document.documentElement).appendChild(style);
-	}
-
 	function ensureIntelligenceUI() {
-		installIntelligenceStyles();
 		if (window.location?.hostname !== "www.chess.com") return false;
 		if (intelligenceButtonEl) {
 			if (!intelligenceDetailsEl.isConnected) document.body.append(intelligenceDetailsEl);
@@ -250,7 +241,7 @@ const CLOCK_TEXT_SELECTORS = {
 		console.log("[CM OpponentIntel] Button created");
 		intelligenceButtonEl.type = "button";
 		intelligenceButtonEl.className = "martin-opponent-intel-button";
-		intelligenceButtonEl.textContent = "X";
+		intelligenceButtonEl.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19h14M7 15v-3m5 3V8m5 7V5"/></svg>`;
 		intelligenceButtonEl.title = "Open opponent statistics";
 		intelligenceButtonEl.setAttribute(
 			"aria-label",
@@ -271,7 +262,10 @@ const CLOCK_TEXT_SELECTORS = {
 			"aria-expanded",
 			String(open),
 		);
-		if (open) positionIntelligencePopup();
+		if (open) {
+			positionIntelligencePopup();
+			intelligenceDetailsEl.querySelector(".martin-intel-close").focus({ preventScroll: true });
+		}
 		console.log("[CM OpponentIntel] Panel visible: " + !intelligenceDetailsEl.hidden);
 	});
 
@@ -296,6 +290,7 @@ const CLOCK_TEXT_SELECTORS = {
 		closeButton.addEventListener("click", closeIntelligencePopup);
 		intelligenceStatusEl = document.createElement("span");
 		intelligenceStatusEl.className = "martin-intel-status";
+		intelligenceStatusEl.setAttribute("role", "status");
 		intelligenceStatusEl.textContent = "Waiting";
 		header.append(title, intelligenceStatusEl, closeButton);
 		intelligenceBodyEl = document.createElement("div");
@@ -317,8 +312,10 @@ const CLOCK_TEXT_SELECTORS = {
 
 	function closeIntelligencePopup() {
 		if (!intelligenceDetailsEl) return;
+		const hadFocus = intelligenceDetailsEl.contains(document.activeElement);
 		intelligenceDetailsEl.hidden = true;
 		intelligenceButtonEl?.setAttribute("aria-expanded", "false");
+		if (hadFocus) intelligenceButtonEl?.focus({ preventScroll: true });
 	}
 
 	function positionIntelligenceButton(nameElement) {
@@ -372,7 +369,7 @@ const CLOCK_TEXT_SELECTORS = {
 					.getComputedStyle(intelligenceDetailsEl)
 					.getPropertyValue("--intel-panel-width"),
 			) || 430;
-		const width = Math.min(preferredWidth, window.innerWidth - 16);
+		const width = Math.max(0, Math.min(preferredWidth, window.innerWidth - 16));
 		const left = Math.max(
 			8,
 			Math.min(rect.left, window.innerWidth - width - 8),
@@ -392,6 +389,7 @@ const CLOCK_TEXT_SELECTORS = {
 	function setIntelligenceState(status, message) {
 		if (!ensureIntelligenceUI()) return;
 		intelligenceStatusEl.textContent = status;
+		intelligenceStatusEl.dataset.tone = status === "Loading" ? "pending" : "error";
 		intelligenceBodyEl.replaceChildren();
 		const text = document.createElement("p");
 		text.className = "martin-intel-message";
@@ -562,6 +560,7 @@ const CLOCK_TEXT_SELECTORS = {
 		intelligenceRenderedUsername = username;
 		intelligenceBodyEl.replaceChildren();
 		intelligenceStatusEl.textContent = "";
+		delete intelligenceStatusEl.dataset.tone;
 
 		const profile = response.profile?.data;
 		const stats = response.stats?.data;
@@ -613,8 +612,7 @@ const CLOCK_TEXT_SELECTORS = {
 			intelligenceBodyEl.appendChild(notice);
 		}
 		if (response.cached) {
-			intelligenceStatusEl.textContent =
-				"Cached · rate limited";
+			intelligenceStatusEl.textContent = "Cached";
 		}
 
 		const ratingSection = appendSection(
@@ -971,9 +969,13 @@ const CLOCK_TEXT_SELECTORS = {
 		row.dataset.state = "inactive";
 		row.setAttribute("aria-label", label);
 		row.setAttribute("role", "timer");
+		const caption = document.createElement("span");
+		caption.className = "martin-clock-label";
+		caption.setAttribute("aria-hidden", "true");
+		caption.textContent = label;
 		const text = document.createElement("span");
 		text.id = `martin-clock-${side}-text`;
-		row.appendChild(text);
+		row.append(caption, text);
 		return row;
 	}
 

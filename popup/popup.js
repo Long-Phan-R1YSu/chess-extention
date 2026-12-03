@@ -14,13 +14,14 @@ const STRINGS = {
 		section_aesthetics: "THẨM MỸ & TRANG TRÍ",
 		section_board_setup: "BÀN CỜ",
 		section_pieces_setup: "QUÂN CỜ",
-		section_identity: "ĐỊNH DANH",
+		section_identity: "Tên và danh hiệu",
 		section_interface: "GIAO DIỆN CHUNG",
-		section_cursor: "CON TRỎ TÙY CHỈNH",
-		group_board_pieces: "BÀN CỜ & QUÂN CỜ",
-		group_clock: "ĐỒNG HỒ",
-		group_interface: "GIAO DIỆN",
-		group_highlights: "NỔI BẬT & CẢNH BÁO",
+		section_cursor: "Con trỏ",
+		group_board_pieces: "Bàn cờ và quân cờ",
+		group_clock: "Đồng hồ",
+		group_interface: "Giao diện",
+		group_highlights: "Đánh dấu và cảnh báo",
+		group_tools: "Nước đi và chat",
 		group_custom: "TÙY CHỈNH KHÁC",
 		custom_cursor: "Bật con trỏ tùy chỉnh",
 		custom_cursor_size: "Kích thước con trỏ",
@@ -28,7 +29,7 @@ const STRINGS = {
 		custom_clock: "Đồng hồ tùy chỉnh trong trận",
 		opponent_hud: "HUD thống kê đối thủ",
 		mirror_board: "Bàn cờ gương",
-		section_arrows: "MŨI TÊN GAMER",
+		section_arrows: "Mũi tên",
 		arrow_style: "Kiểu mũi tên",
 		arrow_default: "Mặc định (Chess.com)",
 		arrow_neo_neon: "Neo Neon (Tron)",
@@ -52,14 +53,21 @@ const STRINGS = {
 		board_theme: "Chủ đề bàn cờ",
 		board_default: "Mặc định (Chess.com)",
 		board_wood: "Gỗ cao cấp",
+		board_fritz: "Gỗ Fritz 15",
+		board_online_wood: "Gỗ Online",
 		piece_set: "Bộ quân cờ",
 		piece_default: "Mặc định",
 		piece_shadow: "Hiệu ứng đổ bóng",
 		piece_neo: "Neo Custom",
-		support_btn: "☕ Ủng hộ",
-		support_title: "☕ Ủng hộ Developer",
-		support_sub:
-			"Cảm ơn bạn đã dùng MartinChessVN!\nMọi sự ủng hộ đều có ý nghĩa 🙏",
+		piece_fritz: "Fritz",
+		support_btn: "Ủng hộ",
+		support_title: "Ủng hộ ChessModder",
+		chat_hint: "Tin gửi được dịch sang tiếng Anh. Tin nhận được dịch sang ngôn ngữ bạn chọn.",
+		save_username: "Lưu",
+		username_placeholder: "Tên hiển thị",
+		username_saved: "Đã lưu tên hiển thị.",
+		username_error: "Không lưu được tên hiển thị. Hãy thử lại.",
+		support_sub: "Quét mã QR để ủng hộ phát triển ChessModder.",
 		support_close: "Đóng",
 		chat_translate: "Dịch chat tự động",
 		chat_lang: "Ngôn ngữ của bạn",
@@ -82,13 +90,14 @@ const STRINGS = {
 		section_aesthetics: "AESTHETICS",
 		section_board_setup: "BOARD SETUP",
 		section_pieces_setup: "PIECES SETUP",
-		section_identity: "CUSTOM IDENTITY",
+		section_identity: "Name and title",
 		section_interface: "INTERFACE",
-		section_cursor: "CUSTOM CURSOR",
-		group_board_pieces: "BOARD & PIECES",
-		group_clock: "CLOCK",
-		group_interface: "INTERFACE",
-		group_highlights: "HIGHLIGHTS & ALERTS",
+		section_cursor: "Cursor",
+		group_board_pieces: "Board and pieces",
+		group_clock: "Clock",
+		group_interface: "Interface",
+		group_highlights: "Highlights and alerts",
+		group_tools: "Moves and chat",
 		group_custom: "CUSTOM & OTHER",
 		custom_cursor: "Enable custom cursor",
 		custom_cursor_size: "Cursor size",
@@ -96,7 +105,7 @@ const STRINGS = {
 		custom_clock: "Custom in-game clock",
 		opponent_hud: "Opponent Insights HUD",
 		mirror_board: "Mirror Board",
-		section_arrows: "GAMER ARROWS",
+		section_arrows: "Arrows",
 		arrow_style: "Arrow Style",
 		arrow_default: "Chess.com Default",
 		arrow_neo_neon: "Neo Neon (Tron)",
@@ -120,14 +129,21 @@ const STRINGS = {
 		board_theme: "Board Theme",
 		board_default: "Default (Chess.com)",
 		board_wood: "Premium Wood",
+		board_fritz: "Fritz 15 Wood",
+		board_online_wood: "Online Wood",
 		piece_set: "Piece Set",
 		piece_default: "Default",
 		piece_shadow: "Shadow Effect",
 		piece_neo: "Neo Custom",
-		support_btn: "☕ Support",
-		support_title: "☕ Support Developer",
-		support_sub:
-			"Thanks for using MartinChessVN!\nEvery bit of support means a lot 🙏",
+		piece_fritz: "Fritz",
+		support_btn: "Support",
+		support_title: "Support ChessModder",
+		chat_hint: "Outgoing messages are translated to English. Incoming messages use your selected language.",
+		save_username: "Save",
+		username_placeholder: "Display name",
+		username_saved: "Display name saved.",
+		username_error: "Couldn’t save the display name. Try again.",
+		support_sub: "Scan the QR code to support ChessModder development.",
 		support_close: "Close",
 		chat_translate: "Auto Translate Chat",
 		chat_lang: "Your Language",
@@ -142,8 +158,18 @@ const STRINGS = {
 let currentLang = "vi";
 
 function applyLang(lang, shouldSave = true) {
+	lang = lang === "en" ? "en" : "vi";
 	currentLang = lang;
 	const strings = STRINGS[lang];
+	document.documentElement.lang = lang;
+	const nameInput = document.getElementById("fakeUsernameInput");
+	nameInput.placeholder = strings.username_placeholder;
+	nameInput.setAttribute("aria-label", strings.username_placeholder);
+	document.getElementById("supportBtn").title = strings.support_btn;
+	const nameStatus = document.getElementById("usernameStatus");
+	if (!nameStatus.hidden) {
+		nameStatus.textContent = strings[nameStatus.dataset.error === "true" ? "username_error" : "username_saved"];
+	}
 
 	document.querySelectorAll("[data-i18n]").forEach((el) => {
 		const key = el.dataset.i18n;
@@ -158,6 +184,8 @@ function applyLang(lang, shouldSave = true) {
 	document
 		.getElementById("lang-en")
 		.classList.toggle("active", lang === "en");
+	document.getElementById("lang-vi").setAttribute("aria-pressed", String(lang === "vi"));
+	document.getElementById("lang-en").setAttribute("aria-pressed", String(lang === "en"));
 
 	if (shouldSave) {
 		chrome.storage.sync.set({ uiLang: lang });
@@ -406,40 +434,31 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 	// ===== SUPPORT MODAL =====
+	const supportModal = document.getElementById("supportModal");
 	document.getElementById("supportBtn").addEventListener("click", () => {
-		document.getElementById("supportModal").classList.add("active");
+		supportModal.showModal();
 	});
 	document.getElementById("supportClose").addEventListener("click", () => {
-		document.getElementById("supportModal").classList.remove("active");
+		supportModal.close();
 	});
 	document
 		.getElementById("supportOverlay")
-		.addEventListener("click", () => {
-			document
-				.getElementById("supportModal")
-				.classList.remove("active");
-		});
-	document.addEventListener("keydown", (event) => {
-		if (event.key === "Escape") {
-			document
-				.getElementById("supportModal")
-				.classList.remove("active");
-		}
-	});
+		.addEventListener("click", () => supportModal.close());
 	if (saveUsernameBtn) {
+		const nameStatus = document.getElementById("usernameStatus");
+		fakeUsernameInput.addEventListener("input", () => { nameStatus.hidden = true; });
 		saveUsernameBtn.addEventListener("click", () => {
 			const newName = fakeUsernameInput.value.trim();
+			saveUsernameBtn.disabled = true;
 
 			chrome.storage.sync.set({ fakeUsername: newName }, () => {
-				const originalText = saveUsernameBtn.textContent;
-				saveUsernameBtn.textContent = "✅ Saved!";
-				saveUsernameBtn.style.backgroundColor =
-					"var(--accent-pressed)";
-
-				setTimeout(() => {
-					saveUsernameBtn.textContent = originalText;
-					saveUsernameBtn.style.backgroundColor = "";
-				}, 1500);
+				const failed = Boolean(chrome.runtime.lastError);
+				saveUsernameBtn.disabled = false;
+				if (failed) nameStatus.dataset.error = "true";
+				else delete nameStatus.dataset.error;
+				nameStatus.textContent = STRINGS[currentLang][failed ? "username_error" : "username_saved"];
+				nameStatus.hidden = false;
+				if (failed) return;
 
 				// gửi tin nhán trực tiếp
 				chrome.tabs.query(
@@ -449,7 +468,7 @@ document.addEventListener("DOMContentLoaded", () => {
 							chrome.tabs.sendMessage(tabs[0].id, {
 								action: "updateSettings",
 								fakeUsername: newName,
-							});
+							}, () => { void chrome.runtime.lastError; });
 						}
 					},
 				);

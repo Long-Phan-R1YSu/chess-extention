@@ -3,7 +3,7 @@
 	pointer-events: none;
 	z-index: 99999;
 	display: none;
-	outline: 2px solid #ffffff !important;
-	outline-offset: -3px;
-	background: rgba(255, 255, 255, 0.08) !important;
+	outline: 2px solid var(--cm-accent-hover) !important;
+	outline-offset: -2px;
+	background: rgb(193 243 222 / 8%) !important;
 }

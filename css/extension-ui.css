@@ -1,0 +1,135 @@
+/* Shared controls belonging to the extension. */
+:is(.martin-fullscreen, .martin-opponent-intel-button, .martin-intel-close,
+.martin-move-history-cell, #martin-mirror-board .mmb-btn, #mrp-target-btn,
+#msh-icon, #msh-reset-btn) {
+	transition: background-color var(--cm-motion), border-color var(--cm-motion), color var(--cm-motion);
+}
+
+:is(.martin-fullscreen, .martin-opponent-intel-button, .martin-intel-close,
+#martin-mirror-board .mmb-btn, #mrp-target-btn, #msh-icon, #msh-reset-btn):focus-visible {
+	outline: 2px solid var(--cm-accent);
+	outline-offset: 2px;
+}
+
+:is(.martin-fullscreen, #msh-icon, #msh-reset-btn) {
+	box-sizing: border-box;
+	border: 1px solid transparent;
+	border-radius: var(--cm-radius-control);
+	background: var(--cm-raised);
+	color: var(--cm-text);
+	font: 500 12px/1 var(--cm-font);
+	cursor: pointer;
+}
+
+:is(.martin-fullscreen, #msh-icon, #msh-reset-btn):hover {
+	background: var(--cm-hover);
+	border-color: var(--cm-border);
+}
+
+.martin-fullscreen {
+	position: fixed;
+	top: 12px;
+	right: 12px;
+	z-index: 9999;
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+}
+
+:is(.martin-fullscreen, #msh-icon) > svg { width: 17px; height: 17px; }
+
+.martin-opponent-intel-button svg { width: 15px; height: 15px; }
+.martin-new-account-warning { padding-inline: 2px; }
+.martin-intel-status:empty { display: none; }
+.martin-intel-status[data-tone="error"] { color: var(--cm-danger) !important; }
+.martin-intel-status[data-tone="pending"] { color: var(--cm-secondary) !important; }
+
+/* Clock status remains driven by the native clocks. */
+#martin-clock-overlay {
+	box-sizing: border-box;
+	margin-block-end: 8px;
+	font: 500 12px/1.3 var(--cm-font);
+}
+
+#martin-clock-overlay .martin-clock-pair {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 106px), 1fr));
+	gap: 4px;
+}
+
+#martin-clock-overlay .martin-clock-row {
+	display: grid;
+	min-width: 0;
+	gap: 2px;
+	padding: 8px;
+	border: 1px solid transparent;
+	border-radius: var(--cm-radius-control);
+	background: var(--cm-surface);
+	color: var(--cm-text);
+}
+
+#martin-clock-overlay .martin-clock-row[data-state="active"] {
+	background: var(--cm-accent-soft);
+	color: var(--cm-accent);
+}
+
+#martin-clock-overlay .martin-clock-label { color: var(--cm-secondary); font-size: 11px; }
+#martin-clock-overlay [id$="-text"] { font-size: clamp(17px, 2.2vw, 25px); font-variant-numeric: tabular-nums; }
+
+#martin-square-coordinate { color: white !important; text-shadow: 0 1px 2px #000; }
+#martin-risk-panel { max-width: calc(100vw - 24px); max-height: calc(100dvh - 112px); }
+#mrp-body { min-height: 0; overflow: auto; }
+#mrp-body .martin-risk-error {
+	margin: 0;
+	padding: 10px;
+	border-radius: var(--cm-radius-control);
+	background: var(--cm-danger-soft);
+	color: var(--cm-danger);
+}
+
+/* The session widget has its own collapsed state and scrollable detail view. */
+#martin-session-hud {
+	position: fixed;
+	inset: auto 16px 60px auto;
+	z-index: 99991;
+	font: 13px/1.4 var(--cm-font);
+	color: var(--cm-text);
+}
+
+#msh-icon { display: grid; place-items: center; min-width: 36px; min-height: 36px; padding: 0 8px; }
+#msh-panel {
+	display: none;
+	position: absolute;
+	inset: auto 0 calc(100% + 8px) auto;
+	box-sizing: border-box;
+	width: min(340px, calc(100vw - 32px));
+	max-height: calc(100dvh - 116px);
+	overflow: auto;
+	padding: 12px;
+	border: 1px solid var(--cm-border);
+	border-radius: var(--cm-radius-panel);
+	background: var(--cm-surface);
+	box-shadow: var(--cm-shadow);
+}
+
+#msh-panel.visible { display: block; }
+#msh-header, #msh-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+#msh-title { flex: 1; font-size: 13px; font-weight: 600; }
+#msh-date, #msh-profit-label, #msh-total-games { color: var(--cm-secondary); font-size: 11px; }
+#msh-profit-big { margin-block: 8px; padding-block: 8px; border-block: 1px solid var(--cm-border); }
+#msh-profit-value { font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; }
+#msh-table { width: 100%; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
+#msh-table :is(th, td) { padding: 5px 3px; border-bottom: 1px solid var(--cm-border); text-align: right; }
+#msh-table :is(th, td):first-child { text-align: left; }
+#msh-table th { color: var(--cm-secondary); font-weight: 600; }
+#msh-table img { width: 14px; height: 14px; vertical-align: middle; }
+#msh-footer { margin-top: 10px; }
+#msh-reset-btn { margin-inline-start: auto; padding: 6px 9px; }
+#msh-panel :is(.msh-delta-pos, .positive, .win-streak), #msh-icon[data-tone="positive"] { color: var(--cm-accent); }
+#msh-panel :is(.msh-delta-neg, .negative, .loss-streak), #msh-icon[data-tone="negative"] { color: var(--cm-danger); }
+
+@media (prefers-reduced-motion: reduce) {
+	#martin-mirror-board, #martin-mirror-board * { animation: none !important; transition: none !important; }
+}
