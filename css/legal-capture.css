@@ -1,0 +1,11 @@
+/* ===== LEGAL CAPTURE HIGHLIGHTS ===== */
+.martin-legal-capture-sq {
+	position: fixed;
+	pointer-events: none;
+	box-sizing: border-box;
+	border-radius: 0;
+	background: transparent;
+	outline: 3px solid #74303b;
+	outline-offset: -3px;
+	z-index: 9998;
+}

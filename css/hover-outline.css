@@ -1,0 +1,9 @@
+.martin-glow-active #martin-hover-outline {
+	position: fixed;
+	pointer-events: none;
+	z-index: 99999;
+	display: none;
+	outline: 2px solid #ffffff !important;
+	outline-offset: -3px;
+	background: rgba(255, 255, 255, 0.08) !important;
+}

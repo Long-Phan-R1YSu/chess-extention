@@ -1,0 +1,26 @@
+/* Mask profile elements while preserving the player row and its game controls. */
+.martin-hide-opponent [data-cm-hidden-opponent] :is(
+	.cc-user-block-component,
+	.cc-user-username-component,
+	.user-tagline-username,
+	[data-test-element="user-tagline-username"],
+	[data-cy="user-tagline-username"],
+	.cc-country-flag-component,
+	.user-tagline-country,
+	[data-cy="user-tagline-rating"],
+	[data-test-element="user-tagline-rating"],
+	.cc-user-title-component,
+	[class*="user-title"],
+	.player-row-avatar,
+	.cc-avatar-component,
+	[data-cy="avatar"],
+	a[href*="/member/"],
+	[data-a-target="player-overlay-click-handler"]
+):not(.martin-opponent-intel-button):not(:has(
+	.martin-opponent-intel-button,
+	.clock-component, .move-time-content, .move-time-time, [role="timer"],
+	[data-cy="clock-top"], [data-cy="clock-bottom"],
+	wc-captured-pieces, .captured-pieces-cpiece, .board-controls, .game-controls
+)) {
+	display: none !important;
+}

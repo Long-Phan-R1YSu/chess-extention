@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ChessModder</title>
+<link href="popup.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- HEADER -->
+<header class="header">
+<div class="header-left">
+<div class="brand-mark">
+<img alt="" src="../assets/icon.png"/>
+</div>
+<div class="brand-copy">
+<h1>ChessModder</h1>
+<div class="version">v2.0</div>
+</div>
+</div>
+<div class="header-actions">
+<button aria-label="Support developer" aria-labelledby="supportButtonLabel" class="support-btn" id="supportBtn" title="Support">
+<svg aria-hidden="true" class="support-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-4.6-8-10a4.3 4.3 0 0 1 8-2.2A4.3 4.3 0 0 1 20 10c0 5.4-8 10-8 10z"/></svg>
+<span data-i18n="support_btn" id="supportButtonLabel">Ủng hộ</span>
+</button>
+<div class="lang-switcher">
+<button class="lang-btn" id="lang-vi">VI</button>
+<button class="lang-btn" id="lang-en">EN</button>
+</div>
+</div>
+</header>
+<!-- SUPPORT MODAL -->
+<div class="support-modal" id="supportModal">
+<div class="support-overlay" id="supportOverlay"></div>
+<div class="support-box">
+<div class="support-title" data-i18n="support_title">
+                ☕ Ủng hộ Developer
+            </div>
+<p class="support-sub" data-i18n="support_sub">
+                Cảm ơn bạn đã dùng!<br/>Mọi sự ủng hộ đều có ý nghĩa 🙏
+            </p>
+<img alt="QR Ngân Hàng" class="support-qr" src="/assets/MaQRNganHang.jpg"/>
+<button class="support-close" data-i18n="support_close" id="supportClose">
+                Đóng
+            </button>
+</div>
+</div>
+<!-- SETTINGS CONTENT -->
+<nav aria-label="ChessModder settings" class="tab-nav" role="tablist">
+<button aria-controls="panel-board" aria-selected="true" class="tab-button active" data-tab="board" id="tab-board" role="tab" tabindex="0" type="button">
+  <svg aria-hidden="true" class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 12h17M12 3.5v17"/></svg>
+  <span class="tab-label" data-i18n="tab_board">Bàn cờ</span>
+</button>
+<button aria-controls="panel-interface" aria-selected="false" class="tab-button" data-tab="interface" id="tab-interface" role="tab" tabindex="-1" type="button">
+  <svg aria-hidden="true" class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17m-11 0v10.5"/></svg>
+  <span class="tab-label" data-i18n="tab_interface">Giao diện</span>
+</button>
+<button aria-controls="panel-effects" aria-selected="false" class="tab-button" data-tab="effects" id="tab-effects" role="tab" tabindex="-1" type="button">
+  <svg aria-hidden="true" class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8L10 3zm8 11v6m-3-3h6"/></svg>
+  <span class="tab-label" data-i18n="tab_effects">Hiệu ứng</span>
+</button>
+<button aria-controls="panel-tools" aria-selected="false" class="tab-button" data-tab="tools" id="tab-tools" role="tab" tabindex="-1" type="button">
+  <svg aria-hidden="true" class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 13h18m-9-1v3"/></svg>
+  <span class="tab-label" data-i18n="tab_tools">Công cụ</span>
+</button>
+<button aria-controls="panel-other" aria-selected="false" class="tab-button" data-tab="other" id="tab-other" role="tab" tabindex="-1" type="button">
+  <svg aria-hidden="true" class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h.01m4 0h.01m4 0h.01" stroke-width="2.5"/></svg>
+  <span class="tab-label" data-i18n="tab_other">Khác</span>
+</button>
+</nav>
+<main aria-label="Settings" class="settings-wrap" id="tab-content">
+<section aria-labelledby="tab-board" class="tab-panel active" id="panel-board" role="tabpanel"><div class="group">
+<h2 class="group-title">
+  <svg class="group-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></svg>
+  <span data-i18n="group_board_pieces">BÀN CỜ &amp; QUÂN CỜ</span>
+</h2>
+<div class="switch-row">
+<span id="label-mirrorBoard" data-i18n="mirror_board">Mirror Board</span>
+<label for="mirrorBoard">
+<input aria-labelledby="label-mirrorBoard" id="mirrorBoard" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="switch-row">
+<span id="label-squareCoordinates" data-i18n="square_coordinates">Square Coordinates</span>
+<label for="squareCoordinates">
+<input aria-labelledby="label-squareCoordinates" id="squareCoordinates" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+
+<div class="select-row">
+<label data-i18n="board_theme" for="boardTheme">Board Theme</label>
+<select id="boardTheme">
+<option data-i18n="board_default" value="default">
+                        Default (Chess.com)
+                    </option>
+<option data-i18n="board_wood" value="wood_premium">
+                        Premium Wood
+                    </option>
+<option data-i18n="board_fritz" value="fritz">
+                        Fritz 15 Wood
+                    </option>
+<option data-i18n="board_online_wood" value="online_wood">
+                        Online Wood
+                    </option>
+</select>
+</div>
+<div class="switch-row">
+<span id="label-boardCoordinates" data-i18n="board_coordinates">
+                    Board Coordinates Border
+                </span>
+<label for="boardCoordinates">
+<input aria-labelledby="label-boardCoordinates" id="boardCoordinates" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="select-row">
+<label data-i18n="piece_set" for="pieceSet">Piece Set</label>
+<select id="pieceSet">
+<option data-i18n="piece_default" value="default">
+                        Default
+                    </option>
+<option data-i18n="piece_shadow" value="shadow">
+                        Shadow Effect
+                    </option>
+<option data-i18n="piece_neo" value="neo_custom">
+                        Neo Custom
+                    </option>
+<option data-i18n="piece_fritz" value="piecesFritz">
+                        Fritz
+                    </option>
+</select>
+</div>
+<div class="select-row">
+<label data-i18n="piece_size" for="pieceScale">Piece Size</label>
+<select id="pieceScale">
+<!-- Chrome storage restores the default size as the number 1. -->
+<option data-i18n="size_default" value="1" hidden>Default</option>
+<option data-i18n="size_default" value="1.0">Default</option>
+<option value="1.1">+10%</option>
+<option value="1.2">+20%</option>
+<option value="1.3">+30%</option>
+<option value="1.4">+40%</option>
+<option value="1.5">+50%</option>
+</select>
+</div>
+</div>
+<div class="group">
+<h2 class="group-title">
+  <svg class="group-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 3 14 10-7 1-3 6L5 3Z"/></svg>
+  <span data-i18n="section_cursor">Con trỏ tùy chỉnh</span>
+</h2>
+<div class="switch-row primary">
+<div class="row-label">
+<span id="label-customCursorToggle" class="highlight" data-i18n="custom_cursor">
+                        Custom Cursor
+                    </span>
+</div>
+<label for="customCursorToggle">
+<input aria-labelledby="label-customCursorToggle" id="customCursorToggle" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="cursor-size-row">
+<label data-i18n="custom_cursor_size" for="customCursorSize">Cursor size</label>
+<input id="customCursorSize" max="64" min="16" step="1" type="range" value="32"/>
+<output for="customCursorSize" id="customCursorSizeValue">32 px</output>
+</div>
+</div>
+</section>
+<section aria-labelledby="tab-interface" class="tab-panel" hidden="" id="panel-interface" role="tabpanel"><div class="group">
+<h2 class="group-title">
+  <svg class="group-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+  <span data-i18n="group_clock">ĐỒNG HỒ</span>
+</h2>
+<div class="switch-row">
+<span id="label-clockToggle" data-i18n="larger_clock">Larger Clock</span>
+<label for="clockToggle">
+<input aria-labelledby="label-clockToggle" id="clockToggle" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="switch-row">
+<span id="label-customClock" data-i18n="custom_clock">Custom in-game clock</span>
+<label for="customClock">
+<input aria-labelledby="label-customClock" id="customClock" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</div><div class="group">
+<h2 class="group-title">
+  <svg class="group-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16m-10 0v9"/></svg>
+  <span data-i18n="group_interface">GIAO DIỆN</span>
+</h2>
+<div class="switch-row primary">
+<span id="label-cleanUI" class="highlight" data-i18n="clean_ui">
+                    Clean UI Mode
+                </span>
+<label for="cleanUI">
+<input aria-labelledby="label-cleanUI" id="cleanUI" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="sub-options" id="cleanUISub">
+<label class="checkbox-item">
+<input id="hideGameMessages" type="checkbox"/>
+<span data-i18n="hide_msg">Messages</span>
+</label>
+</div>
+<div class="switch-row">
+<span id="label-hideOpponentToggle" data-i18n="hide_opponent">Hide Opponent (Focus)</span>
+<label for="hideOpponentToggle">
+<input aria-labelledby="label-hideOpponentToggle" id="hideOpponentToggle" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</div></section>
+<section aria-labelledby="tab-effects" class="tab-panel" hidden="" id="panel-effects" role="tabpanel"><div class="group">
+<h2 class="group-title">
+  <svg class="group-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3 1.7 5.3L17 10l-5.3 1.7L10 17l-1.7-5.3L3 10l5.3-1.7L10 3Zm8 11v6m-3-3h6"/></svg>
+  <span data-i18n="group_highlights">NỔI BẬT &amp; CẢNH BÁO</span>
+</h2>
+<div class="switch-row">
+<span id="label-lastMoveHighlight" data-i18n="last_move">Last Move Highlight</span>
+<label for="lastMoveHighlight">
+<input aria-labelledby="label-lastMoveHighlight" id="lastMoveHighlight" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="switch-row">
+<span id="label-checkHighlight" data-i18n="check_alert">King in Check Alert</span>
+<label for="checkHighlight">
+<input aria-labelledby="label-checkHighlight" id="checkHighlight" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="switch-row">
+<span id="label-glowEffect" data-i18n="glow_effect">Glow/Shine Effect</span>
+<label for="glowEffect">
+<input aria-labelledby="label-glowEffect" id="glowEffect" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="switch-row">
+<span id="label-legalCapture" data-i18n="legal_capture">Legal Capture Highlights</span>
+<label for="legalCapture">
+<input aria-labelledby="label-legalCapture" id="legalCapture" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</div><div class="group"><h2 class="group-title">
+  <svg class="group-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5m-8 0h8v8"/></svg>
+  <span data-i18n="section_arrows">MŨI TÊN</span>
+</h2><div class="select-row">
+<label data-i18n="arrow_style" for="arrowStyle">Arrow Style</label>
+<select id="arrowStyle">
+<option data-i18n="arrow_default" value="default">
+                        Mặc định (Chess.com)
+                    </option>
+<option value="inferno">Inferno</option>
+<option value="phoenix">Phoenix</option>
+<option value="ocean">Ocean</option>
+<option value="emerald">Emerald</option>
+<option value="crimson">Crimson</option>
+</select>
+</div></div></section>
+<section aria-labelledby="tab-tools" class="tab-panel" hidden="" id="panel-tools" role="tabpanel"><div class="group"><h2 class="group-title">
+  <svg class="group-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h14m-9-12v4m4 1v4m-5 1v4"/></svg>
+  <span data-i18n="tab_tools">CÔNG CỤ</span>
+</h2><div class="switch-row">
+<span id="label-moveHistory" data-i18n="move_history">Custom Move History</span>
+<label for="moveHistory">
+<input aria-labelledby="label-moveHistory" id="moveHistory" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div><div class="switch-row">
+<span id="label-chatTranslate" data-i18n="chat_translate">Auto Translate Chat</span>
+<label for="chatTranslate">
+<input aria-labelledby="label-chatTranslate" id="chatTranslate" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div><div class="select-row" id="chatLangGroup">
+<label data-i18n="chat_lang" for="chatLang">Ngôn ngữ của bạn</label>
+<select id="chatLang">
+<option value="vi">VN - Tiếng Việt</option>
+<option value="ar">AR - العربية</option>
+<option value="bn">BD - বাংলা</option>
+<option value="pt">BR - Português</option>
+<option value="cs">CZ - Čeština</option>
+<option value="de">DE - Deutsch</option>
+<option value="el">GR - Ελληνικά</option>
+<option value="en">US - English</option>
+<option value="es">ES - Español</option>
+<option value="fa">IR - فارسی</option>
+<option value="fil">PH - Filipino</option>
+<option value="fr">FR - Français</option>
+<option value="he">IL - עברית</option>
+<option value="hi">IN - हिन्दी</option>
+<option value="id">ID - Indonesia</option>
+<option value="it">IT - Italiano</option>
+<option value="ja">JP - 日本語</option>
+<option value="ko">KR - 한국어</option>
+<option value="ms">MY - Bahasa Melayu</option>
+<option value="nl">NL - Nederlands</option>
+<option value="pl">PL - Polski</option>
+<option value="ro">RO - Română</option>
+<option value="ru">RU - Русский</option>
+<option value="sr">RS - Српски</option>
+<option value="sv">SE - Svenska</option>
+<option value="uk">UA - Українська</option>
+<option value="ur">PK - اردو</option>
+<option value="zh">CN - 中文</option>
+</select>
+</div><div class="chat-translate-hint">
+                Gửi: Ngôn ngữ của bạn → EN  |  Nhận: * →
+                Ngôn ngữ của bạn
+            </div></div></section>
+<section aria-labelledby="tab-other" class="tab-panel" hidden="" id="panel-other" role="tabpanel"><div class="group"><h2 class="group-title">
+  <svg class="group-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg>
+  <span data-i18n="section_identity">HỒ SƠ &amp; TÙY CHỈNH</span>
+</h2><div class="select-row">
+<label data-i18n="prestige_title" for="fakeTitle">
+                    Prestige Title
+                </label>
+<select id="fakeTitle">
+<option data-i18n="title_none" value="none">None</option>
+<option value="GM">GM (Grandmaster)</option>
+<option value="IM">IM (International Master)</option>
+<option value="FM">FM (FIDE Master)</option>
+<option value="CM">CM (Candidate Master)</option>
+<option value="WGM">WGM (Woman GM)</option>
+<option value="WIM">WIM (Woman Intl. Master)</option>
+<option value="WFM">WFM (Woman FIDE Master)</option>
+<option value="WCM">WCM (Woman Candidate Master)</option>
+<option value="VN">VIETNAM</option>
+<option value="VIP">VIP</option>
+</select>
+</div><div class="username-card">
+<input aria-label="Display name" id="fakeUsernameInput" placeholder="Nhập tên muốn hiển thị" type="text"/>
+<button id="saveUsernameBtn">Save</button>
+</div></div></section></main>
+<script src="popup.js"></script>
+<script src="tabs.js"></script></body>
+</html>

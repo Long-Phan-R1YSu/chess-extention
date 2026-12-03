@@ -1,0 +1,33 @@
+.modal-component:has(.modal-trial-animated-modal) {
+	display: none !important;
+}
+
+.martin-hide-logo .header-logo {
+	display: none !important;
+}
+
+.martin-hide-ads .advertisement,
+.martin-hide-ads [class*="ad-"],
+img[src*="31181.22b4d90c.png"],
+[style*="31181.22b4d90c.png"] {
+	display: none !important;
+}
+
+.cc-header-action,
+[data-a-target="player-overlay-click-handler"] {
+	display: none !important;
+}
+
+a[data-category="dailyPuzzle"],
+.daily-puzzle-streak-wrapper,
+div[style*="30rem"][style*="piece-set"] {
+	display: none !important;
+}
+
+.martin-hide-ads img[alt="Marketing Banner"],
+.martin-hide-ads img[src*="ad_image"],
+.martin-hide-ads [class*="marketing-banner"],
+.martin-hide-ads img[src*="/uploads/ad_image/"] {
+	display: none !important;
+}
+

@@ -1,0 +1,184 @@
+.martin-opponent-intelligence {
+    position: fixed;
+    z-index: 2147483647;
+    width: 380px;
+    max-width: calc(100vw - 16px);
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
+    color-scheme: dark;
+    background: #141e2e;
+    color: #eff4fc;
+    border: 1px solid #293950;
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+    padding: 10px 12px;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.martin-opponent-intelligence[hidden] {
+    display: none !important;
+}
+
+.martin-opponent-intelligence header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #293950;
+}
+
+.martin-opponent-intelligence header span:first-child {
+    font-weight: 700;
+    font-size: 14px;
+    flex: 1;
+}
+
+.martin-intel-status {
+    font-size: 11px;
+    color: #aabbd2;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.martin-intel-close {
+    background: transparent;
+    color: #eff4fc;
+    border: 1px solid #293950;
+    border-radius: 6px;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.martin-intel-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.martin-intel-section {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.martin-intel-section h4 {
+    margin: 0 0 4px 0;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #aabbd2;
+}
+
+.martin-intel-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 2px 0;
+}
+
+.martin-intel-line span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.martin-intel-rating-values {
+    color: #8ce2c6;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.martin-intel-highlight {
+    font-weight: 600;
+    color: #eff4fc;
+}
+
+.martin-intel-value-unavailable {
+    color: #aabbd2;
+}
+
+.martin-intel-message {
+    margin: 0;
+    color: #aabbd2;
+}
+
+.martin-opponent-intel-button {
+    background: #1c3b3c;
+    color: #8ce2c6;
+    border: 1px solid #305551;
+    border-radius: 6px;
+    width: 22px;
+    height: 22px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+body > .martin-opponent-intel-button {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2147483639;
+}
+
+.martin-new-account-warning {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    color: #e5b86a;
+    margin-left: 6px;
+}
+
+.martin-new-account-warning[hidden] {
+    display: none !important;
+}
+
+.martin-intel-mode-icon {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+}
+
+@media (max-width: 480px) {
+    .martin-opponent-intelligence {
+        width: calc(100vw - 16px);
+    }
+}
+.martin-intel-section + .martin-intel-section {
+    padding-top: 8px;
+    border-top: 1px solid #293950;
+}
+
+.martin-intel-close,
+.martin-opponent-intel-button {
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.martin-intel-close:hover,
+.martin-opponent-intel-button:hover {
+    background: #23344b;
+    border-color: #586d88;
+}
+
+.martin-intel-close:focus-visible,
+.martin-opponent-intel-button:focus-visible {
+    outline: 2px solid #8ce2c6;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .martin-intel-close,
+    .martin-opponent-intel-button {
+        transition: none;
+    }
+}

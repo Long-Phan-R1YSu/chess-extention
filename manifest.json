@@ -1,0 +1,76 @@
+{
+	"manifest_version": 3,
+	"name": "ChessModder",
+	"version": "2.0",
+	"description": "UI Enhancer for Chess.com - Larger Clock, Insights HUD & Analysis.",
+	"permissions": [
+		"storage",
+		"activeTab",
+		"scripting"
+	],
+	"host_permissions": [
+		"https://www.chess.com/*",
+		"https://api.chess.com/*"
+	],
+	"icons": {
+		"16": "assets/icon.png",
+		"48": "assets/icon.png",
+		"128": "assets/icon.png"
+	},
+	"action": {
+		"default_popup": "popup/popup.html",
+		"default_icon": {
+			"16": "assets/icon.png",
+			"48": "assets/icon.png",
+			"128": "assets/icon.png"
+		}
+	},
+	"background": {
+		"service_worker": "background.js"
+	},
+	"web_accessible_resources": [
+		{
+			"resources": [
+				"assets/public/game-modes/bullet.svg",
+				"assets/public/game-modes/blitz.svg",
+				"assets/public/game-modes/rapid.svg",
+				"assets/cursor/Cursor=Default.svg",
+				"assets/cursor/Cursor=Hand-(Grabbing).svg",
+				"assets/cursor/Cursor=Hand-(Open).svg"
+			],
+			"matches": [
+				"*://www.chess.com/*"
+			]
+		}
+	],
+	"content_security_policy": {
+		"extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' data:"
+	},
+	"content_scripts": [
+		{
+			"matches": [
+				"https://www.chess.com/*"
+			],
+			"css": [
+				"css/clean-ui.css",
+				"css/focus-mode.css",
+				"css/hide-opponent.css",
+				"css/large-clock.css",
+				"css/hover-outline.css",
+				"css/move-history.css",
+				"css/board-coords.css",
+				"css/king-check-alert.css",
+				"css/legal-capture.css",
+				"css/opponent-intelligence.css"
+			],
+			"js": [
+				"assets/chess.min.js",
+				"js/chessmodder-core.js",
+				"js/hide-opponent.js",
+				"content.js",
+				"cleanui.js"
+			],
+			"run_at": "document_idle"
+		}
+	]
+}

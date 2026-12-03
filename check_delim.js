@@ -1,0 +1,13 @@
+const fs = require('fs');
+const c = fs.readFileSync('content.js', 'utf8');
+const o = (c.match(/\{/g) || []).length;
+const cl = (c.match(/\}/g) || []).length;
+console.log('Brace Open:', o, 'Close:', cl, 'Diff:', o - cl);
+const p = (c.match(/\(/g) || []).length;
+const pc = (c.match(/\)/g) || []).length;
+console.log('Paren Open:', p, 'Close:', pc, 'Diff:', p - pc);
+const b = (c.match(/\[/g) || []).length;
+const bc = (c.match(/\]/g) || []).length;
+console.log('Bracket Open:', b, 'Close:', bc, 'Diff:', b - bc);
+const bt = (c.match(/`/g) || []).length;
+console.log('Backticks:', bt, 'Even:', bt % 2 === 0);
