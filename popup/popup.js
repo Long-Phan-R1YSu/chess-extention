@@ -1,7 +1,10 @@
 // ===== I18N STRINGS =====
 const STRINGS = {
 	vi: {
-
+		interface_language: "Ngôn ngữ giao diện",
+		settings_label: "Cài đặt ChessModder",
+		section_settings: "Cài đặt",
+		section_about: "Giới thiệu",
 		tab_board: "Bàn cờ",
 		tab_interface: "Giao diện",
 		tab_effects: "Hiệu ứng",
@@ -48,7 +51,7 @@ const STRINGS = {
 		size_default: "Mặc định",
 		section_distraction: "CHẾ ĐỘ TẬP TRUNG",
 		clean_ui: "Giao diện gọn gàng",
-		hide_msg: "Tin nhắn",
+		hide_msg: "Ẩn thông báo trong ván",
 		section_appearance: "GIAO DIỆN BÀN CỜ",
 		board_theme: "Chủ đề bàn cờ",
 		board_default: "Mặc định (Chess.com)",
@@ -60,24 +63,28 @@ const STRINGS = {
 		piece_shadow: "Hiệu ứng đổ bóng",
 		piece_neo: "Neo Custom",
 		piece_fritz: "Fritz",
-		support_btn: "Ủng hộ",
 		support_title: "Ủng hộ ChessModder",
 		chat_hint: "Tin gửi được dịch sang tiếng Anh. Tin nhận được dịch sang ngôn ngữ bạn chọn.",
 		save_username: "Lưu",
 		username_placeholder: "Tên hiển thị",
+		username_input_hint: "Nhập tên muốn hiển thị",
 		username_saved: "Đã lưu tên hiển thị.",
 		username_error: "Không lưu được tên hiển thị. Hãy thử lại.",
 		support_sub: "Quét mã QR để ủng hộ phát triển ChessModder.",
 		support_close: "Đóng",
+		support_qr: "Mã QR ngân hàng",
 		chat_translate: "Dịch chat tự động",
 		chat_lang: "Ngôn ngữ của bạn",
 		board_coordinates: "Viền tọa độ bàn cờ",
 		square_coordinates: "Tọa độ ô vuông",
 		glow_effect: "Hiệu ứng sáng gương",
-		legal_capture: "Hiện ô bắt quân có thể",
+		legal_capture: "Hiện ô có thể bắt quân",
 	},
 	en: {
-
+		interface_language: "Interface language",
+		settings_label: "ChessModder settings",
+		section_settings: "Settings",
+		section_about: "About",
 		tab_board: "Board",
 		tab_interface: "Interface",
 		tab_effects: "Effects",
@@ -124,7 +131,7 @@ const STRINGS = {
 		size_default: "Default",
 		section_distraction: "DISTRACTION FREE",
 		clean_ui: "Clean UI Mode",
-		hide_msg: "Messages",
+		hide_msg: "Hide in-game messages",
 		section_appearance: "APPEARANCE",
 		board_theme: "Board Theme",
 		board_default: "Default (Chess.com)",
@@ -136,15 +143,16 @@ const STRINGS = {
 		piece_shadow: "Shadow Effect",
 		piece_neo: "Neo Custom",
 		piece_fritz: "Fritz",
-		support_btn: "Support",
 		support_title: "Support ChessModder",
 		chat_hint: "Outgoing messages are translated to English. Incoming messages use your selected language.",
 		save_username: "Save",
 		username_placeholder: "Display name",
+		username_input_hint: "Enter a display name",
 		username_saved: "Display name saved.",
 		username_error: "Couldn’t save the display name. Try again.",
 		support_sub: "Scan the QR code to support ChessModder development.",
 		support_close: "Close",
+		support_qr: "Bank QR code",
 		chat_translate: "Auto Translate Chat",
 		chat_lang: "Your Language",
 		board_coordinates: "Board Coordinates Border",
@@ -162,10 +170,7 @@ function applyLang(lang, shouldSave = true) {
 	currentLang = lang;
 	const strings = STRINGS[lang];
 	document.documentElement.lang = lang;
-	const nameInput = document.getElementById("fakeUsernameInput");
-	nameInput.placeholder = strings.username_placeholder;
-	nameInput.setAttribute("aria-label", strings.username_placeholder);
-	document.getElementById("supportBtn").title = strings.support_btn;
+	document.getElementById("fakeUsernameInput").placeholder = strings.username_input_hint;
 	const nameStatus = document.getElementById("usernameStatus");
 	if (!nameStatus.hidden) {
 		nameStatus.textContent = strings[nameStatus.dataset.error === "true" ? "username_error" : "username_saved"];
@@ -176,6 +181,12 @@ function applyLang(lang, shouldSave = true) {
 		if (strings[key] !== undefined) {
 			el.textContent = strings[key];
 		}
+	});
+	document.querySelectorAll("[data-i18n-label]").forEach((el) => {
+		el.setAttribute("aria-label", strings[el.dataset.i18nLabel]);
+	});
+	document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+		el.alt = strings[el.dataset.i18nAlt];
 	});
 
 	document
@@ -233,6 +244,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	const customCursorSizeValue = document.getElementById(
 		"customCursorSizeValue",
 	);
+	const cursorSizeRow = document.getElementById("cursorSizeRow");
 
 	const storageKeys = [
 		...Object.values(controls),
@@ -279,6 +291,11 @@ document.addEventListener("DOMContentLoaded", () => {
 		customCursorSizeValue.value = `${customCursorSize.value} px`;
 	}
 
+	function loadBoardTheme(value) {
+		boardTheme.value = value || "default";
+		if (!boardTheme.value) boardTheme.value = "default";
+	}
+
 	function sendCursorSizeUpdate(size) {
 		chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
 			if (!tabs[0]?.id) return;
@@ -303,13 +320,10 @@ document.addEventListener("DOMContentLoaded", () => {
 				elements[id].checked = data[controls[id]] || false;
 			}
 		});
+		cursorSizeRow.hidden = !elements.customCursorToggle.checked;
 
 		const savedBoardTheme = data.boardTheme || "default";
-		boardTheme.value = Array.from(boardTheme.options).some(
-			(option) => option.value === savedBoardTheme,
-		)
-			? savedBoardTheme
-			: "default";
+		loadBoardTheme(savedBoardTheme);
 		if (savedBoardTheme !== boardTheme.value) {
 			chrome.storage.sync.set({ boardTheme: boardTheme.value });
 		}
@@ -338,6 +352,11 @@ document.addEventListener("DOMContentLoaded", () => {
 			chrome.storage.sync.set({ hideOpponent: event.target.checked });
 			return;
 		}
+		if (event.target === elements.customCursorToggle) {
+			cursorSizeRow.hidden = !elements.customCursorToggle.checked;
+			if (!cursorSizeRow.hidden) cursorSizeRow.scrollIntoView({ block: "nearest" });
+		}
+
 		const settings = {};
 
 		Object.keys(controls).forEach((id) => {
@@ -399,7 +418,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	// ===== SYNC TỪ BÊN NGOÀI =====
 	chrome.storage.onChanged.addListener((changes, areaName) => {
-		if (areaName === "sync" && changes.hideOpponent) {
+		if (areaName !== "sync") return;
+		if (changes.hideOpponent) {
 			hideOpponentChanged = true;
 			elements.hideOpponentToggle.checked = Boolean(changes.hideOpponent.newValue);
 		}
@@ -410,7 +430,10 @@ document.addEventListener("DOMContentLoaded", () => {
 				elements[id].checked = changes[key].newValue || false;
 			}
 		});
+		if (changes.customCursor)
+			cursorSizeRow.hidden = !elements.customCursorToggle.checked;
 
+		if (changes.boardTheme) loadBoardTheme(changes.boardTheme.newValue);
 		if (changes.arrowStyle !== undefined && arrowStyle)
 			arrowStyle.value = changes.arrowStyle.newValue || "default";
 		if (changes.pieceScale !== undefined && pieceScale)
@@ -418,7 +441,7 @@ document.addEventListener("DOMContentLoaded", () => {
 		if (changes.fakeTitle !== undefined && fakeTitle)
 			fakeTitle.value = changes.fakeTitle.newValue || "none";
 		if (changes.uiLang !== undefined)
-			applyLang(changes.uiLang.newValue || "vi");
+			applyLang(changes.uiLang.newValue || "vi", false);
 		if (changes.chatLang !== undefined && chatLang)
 			chatLang.value = changes.chatLang.newValue || "vi";
 		if (changes.customCursorSize !== undefined && customCursorSize) {

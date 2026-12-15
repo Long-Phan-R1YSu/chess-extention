@@ -119,7 +119,7 @@ spoofRating();
 
 // ===== FULLSCREEN BUTTON =====
 const btn = document.createElement("button");
-btn.innerHTML = `<svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`;
+btn.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`;
 btn.title = "Fullscreen";
 btn.className = "martin-fullscreen";
 btn.type = "button";
@@ -1079,10 +1079,10 @@ window.__CM?.onHrefChange(() => {
 	}
 
 	function getRiskColor(score) {
-		if (score < 30) return "#22c55e"; // Green
-		if (score < 60) return "#eab308"; // Yellow
-		if (score < 80) return "#f97316"; // Orange
-		return "#ef4444"; // Red
+		if (score < 30) return "var(--cm-text)";
+		if (score < 60) return "var(--cm-warning)";
+		if (score < 80) return "var(--cm-warning-high)";
+		return "var(--cm-danger)";
 	}
 
 	function buildUI() {
@@ -1097,10 +1097,9 @@ window.__CM?.onHrefChange(() => {
             background: var(--cm-surface);
             border: 1px solid var(--cm-border);
             border-radius: var(--cm-radius-panel);
-            box-shadow: none;
             box-sizing: border-box;
-            color: #fff;
-            font-family: var(--cm-font);
+            color: var(--cm-text);
+            font: 12px/1.4 var(--cm-font);
             z-index: 999999;
             display: flex;
             flex-direction: column;
@@ -1109,8 +1108,7 @@ window.__CM?.onHrefChange(() => {
 
 		const header = document.createElement("div");
 		header.style.cssText = `
-            background: var(--cm-raised);
-            padding: 10px 15px;
+            padding: 4px 8px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -1119,12 +1117,11 @@ window.__CM?.onHrefChange(() => {
         `;
 		header.innerHTML = `
             <div style="font-weight: 600; font-size: 13px; color: var(--cm-text);">Risk Analyzer</div>
-            <button id="mrp-target-btn" style="background: var(--cm-accent-soft); border: 1px solid var(--cm-accent-border); color: var(--cm-accent); padding:5px 8px; border-radius: var(--cm-radius-control); cursor:pointer; font-size:11px;">T: OPP</button>
+            <button type="button" id="mrp-target-btn">T: OPP</button>
         `;
 
 		const body = document.createElement("div");
 		body.id = "mrp-body";
-		body.style.padding = "15px";
 		body.setAttribute("aria-live", "polite");
 
 		panelEl.appendChild(header);
@@ -1175,12 +1172,7 @@ window.__CM?.onHrefChange(() => {
 		buildUI();
 		panelEl.style.display = "flex";
 		const body = panelEl.querySelector("#mrp-body");
-		body.innerHTML = `
-            <div style="text-align: center; color: var(--cm-muted); font-size: 13px; padding: 20px 0;">
-                <div>gang ph�n t�ch <b>${username}</b>...</div>
-                <div style="font-size: 10px; margin-top: 5px;">Retrieving API data...</div>
-            </div>
-        `;
+		body.textContent = `Loading public data for ${username}…`;
 	}
 
 	function showError(msg) {
@@ -1197,13 +1189,13 @@ window.__CM?.onHrefChange(() => {
 		const body = panelEl.querySelector("#mrp-body");
 		const color = getRiskColor(score);
 		body.innerHTML = `
-            <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <div style="display:flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
                 <div>
                     <div style="font-weight: 500; font-size: 14px;">${username}</div>
                     <div style="font-size: 11px; color: var(--cm-secondary);">${stats.mode.toUpperCase()} - ${stats.rating} ELO</div>
                 </div>
                 <div style="text-align: center;">
-                    <div style="font-size: 22px; font-weight: 500; color: ${color};">${score}</div>
+                    <div style="font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: ${color};">${score}</div>
                     <div style="font-size: 9px; color: var(--cm-muted); letter-spacing: 1px;">RISK IDX</div>
                 </div>
             </div>
@@ -1219,13 +1211,13 @@ window.__CM?.onHrefChange(() => {
                 </div>
                 <div style="display:flex; justify-content: space-between;">
                     <span style="color: var(--cm-secondary);">Avg Accuracy:</span>
-                    <span style="font-weight:600; color: ${stats.acc !== "N/A" && parseFloat(stats.acc) > stats.thresh ? "#ef4444" : "#fff"}">${stats.acc}</span>
+                    <span style="font-weight:600; color: ${stats.acc !== "N/A" && parseFloat(stats.acc) > stats.thresh ? "var(--cm-danger)" : "var(--cm-text)"}">${stats.acc}</span>
                 </div>
                 <div style="font-size: 10px; color: var(--cm-muted); text-align: right;">Threshold: ${stats.thresh}%</div>
             </div>
 
-            <div style="font-size: 9px; color: var(--cm-muted); margin-top: 12px; text-align: center; line-height: 1.4;">
-                Disclaimer: g�y ch? l� ch? s? r?i ro (Risk Index) u?c t�nh b?ng thu?t to�n n?i b?. Kh�ng ph?i b?ng ch?ng gian l?n.
+            <div style="font-size: 11px; color: var(--cm-muted); margin-top: 8px;">
+                Heuristic estimate. Fair-play findings require separate evidence.
             </div>
         `;
 	}
@@ -1579,7 +1571,6 @@ function applyTheme(boardValue, pieceValue) {
         background: var(--cm-surface);
         border: 1px solid var(--cm-border);
         border-radius: var(--cm-radius-panel);
-        box-shadow: none;
     }
 
     /* ===== HEADER (r�t g?n, tinh t?) ===== */
@@ -1698,8 +1689,8 @@ function applyTheme(boardValue, pieceValue) {
     /* ===== STATUS BAR ===== */
     #mmb-status {
         padding: 0 24px 8px 8px;
-        font-family: Consolas, monospace;
-        font-size: 9px;
+        font-variant-numeric: tabular-nums;
+        font-size: 11px;
         color: var(--cm-muted);
         white-space: nowrap;
         overflow: hidden;
@@ -1714,7 +1705,7 @@ function applyTheme(boardValue, pieceValue) {
         flex-shrink: 0;
     }
     #mmb-pulse.stale {
-        background: #444;
+        background: var(--cm-control-border);
     }
 
     /* ===== FLIP INDICATOR ===== */
@@ -2086,7 +2077,7 @@ function applyTheme(boardValue, pieceValue) {
                     </div>
                 </div>
                 <div id="mmb-status">Waiting for position</div>
-                <div id="mmb-resize-handle" title="K�o d? ph�ng to/thu nh?"></div>
+                <div id="mmb-resize-handle" title="Resize mirror board"></div>
             </div>
         `;
 
@@ -4124,15 +4115,13 @@ function applyPieceScale(scale) {
 		const badge = document.createElement("span");
 		badge.id = "martin-spoof-badge";
 
-		const isSpecial = currentTitle === "VN" || currentTitle === "VIP";
-
 		badge.style.cssText = `
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
         font-weight: bold !important;
         font-size: 10px !important;
-        font-family: 'Segoe UI', system-ui, sans-serif !important;
+        font-family: var(--cm-font) !important;
         padding: 1px 5px !important;
         border-radius: 3px !important;
         margin-right: 6px !important;
@@ -4141,24 +4130,11 @@ function applyPieceScale(scale) {
         vertical-align: middle !important;
         cursor: default !important;
         user-select: none !important;
-        color: #ffffff !important;
+        background: var(--cm-raised) !important;
+        border: 1px solid var(--cm-control-border) !important;
+        color: var(--cm-text) !important;
         flex-shrink: 0 !important;
         `;
-
-		if (isSpecial) {
-			badge.style.setProperty(
-				"background",
-				"#c1aa7b",
-				"important",
-			);
-			badge.style.setProperty("color", "#000000", "important");
-		} else {
-			badge.style.setProperty(
-				"background-color",
-				"#A12328",
-				"important",
-			);
-		}
 
 		badge.innerText = currentTitle;
 		myNameTag.parentNode.insertBefore(badge, myNameTag);
@@ -4683,14 +4659,14 @@ function applyPieceScale(scale) {
                 <div id="msh-date">${TODAY}</div>
             </div>
             <div id="msh-profit-big">
-                <div id="msh-profit-label">TODAY'S ELO GAIN</div>
+                <div id="msh-profit-label">Today's Elo gain</div>
                 <div id="msh-profit-value" class="zero">?</div>
             </div>
             <table id="msh-table">
                 <thead>
                     <tr>
                         <th>Mode</th>
-                        <th>Elo ?</th>
+                        <th>Elo change</th>
                         <th>W / D / L</th>
                         <th>Games</th>
                     </tr>
@@ -4724,7 +4700,7 @@ function applyPieceScale(scale) {
 			"click",
 			(e) => {
 				e.stopPropagation();
-				if (!confirm("Reset session h�m nay?")) return;
+				if (!confirm("Reset today's session?")) return;
 				session.games = {
 					bullet: [],
 					blitz: [],
@@ -4741,23 +4717,13 @@ function applyPieceScale(scale) {
 	}
 
 	// ===== RENDER HUD =====
-	const iconBase = chrome.runtime.getURL("assets/public/game-modes/");
 	function renderHUD() {
 		if (!hudEl?.isConnected || !session) return;
 
 		const MODES = [
-			{
-				key: "bullet",
-				label: `<img src="${iconBase}bullet.svg" style="width:18px;height:18px;vertical-align:middle;margin-right:6px;"> Bullet`,
-			},
-			{
-				key: "blitz",
-				label: `<img src="${iconBase}blitz.svg" style="width:18px;height:18px;vertical-align:middle;margin-right:6px;"> Blitz`,
-			},
-			{
-				key: "rapid",
-				label: `<img src="${iconBase}rapid.svg" style="width:18px;height:18px;vertical-align:middle;margin-right:6px;"> Rapid`,
-			},
+			{ key: "bullet", label: "Bullet" },
+			{ key: "blitz", label: "Blitz" },
+			{ key: "rapid", label: "Rapid" },
 		];
 
 		const profit = calcProfit();
@@ -4791,14 +4757,8 @@ function applyPieceScale(scale) {
 				return `<tr>
                     <td>${label}</td>
                     <td class="${cls}">${deltaStr}</td>
-                    <td style="font-size:12px">
-                        <span style="color:var(--cm-accent)">${d.w}W</span>
-                        <span style="color:var(--cm-secondary)">/</span>
-                        <span style="color:var(--cm-warning)">${d.d}D</span>
-                        <span style="color:var(--cm-secondary)">/</span>
-                        <span style="color:var(--cm-danger)">${d.l}L</span>
-                    </td>
-                    <td style="color:var(--cm-secondary)">${d.count}</td>
+                    <td>${d.w}W / ${d.d}D / ${d.l}L</td>
+                    <td>${d.count}</td>
                 </tr>`;
 			}).join("");
 		}
@@ -4826,10 +4786,8 @@ function applyPieceScale(scale) {
 		// Update icon v?i s? ELO
 		const iconEl = hudEl.querySelector("#msh-icon");
 		if (iconEl && total > 0) {
-			iconEl.dataset.tone = profit > 0 ? "positive" : profit < 0 ? "negative" : "neutral";
 			iconEl.textContent = (profit > 0 ? "+" : "") + profit;
 		} else if (iconEl && total === 0) {
-			delete iconEl.dataset.tone;
 			iconEl.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19h14M7 15v-3m5 3V8m5 7V5"/></svg>`;
 		}
 	}
@@ -4989,7 +4947,6 @@ function applyPieceScale(scale) {
 				if (!result || result === original) return;
 				msgEl.textContent = result;
 				msgEl.title = `[g?c] ${original}`;
-				msgEl.style.color = "#ffd700";
 				msgEl.style.fontStyle = "italic";
 			});
 		}
@@ -5126,11 +5083,11 @@ function applyPieceScale(scale) {
         height: ${rect.height + PAD * 2}px;
         pointer-events: none;
         z-index: 9998;
-        font-family: sans-serif;
+        font-family: var(--cm-font);
         font-weight: 700;
         font-size: ${FONT};
         color: #fff;
-        text-shadow: 0 1px 3px rgba(0,0,0,0.8), 0 0 6px rgba(0,0,0,0.6);
+        text-shadow: 0 1px 2px #000;
     `;
 
 		function makeLabel(text, x, y) {

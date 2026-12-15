@@ -19,11 +19,6 @@
 	let newAccountWarningEl = null;
 const NEW_ACCOUNT_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
-const GAME_MODES = {
-	chess_bullet: { label: "Bullet", icon: "bullet.svg", color: "#E58A55" },
-	chess_blitz: { label: "Blitz", icon: "blitz.svg", color: "#69A9E8" },
-	chess_rapid: { label: "Rapid", icon: "rapid.svg", color: "#83C78A" },
-};
 
 function isExtensionContextValid() {
 	try {
@@ -401,59 +396,23 @@ const CLOCK_TEXT_SELECTORS = {
 		return Number.isFinite(value) && value >= 0 ? String(value) : "—";
 	}
 
-	function createModeIcon(modeKey) {
-		const mode = GAME_MODES[modeKey];
-		if (!mode) return null;
-		if (!isExtensionContextValid()) return null;
-		const img = document.createElement("img");
-		img.src = chrome.runtime.getURL(
-			`assets/public/game-modes/${mode.icon}`,
-		);
-		img.className = "martin-intel-mode-icon";
-		img.alt = mode.label;
-		img.width = 20;
-		img.height = 20;
-		return img;
-	}
-
-	function addIntelLine(parent, label, value, options = {}) {
+	function addIntelLine(parent, label, value) {
 		if (value === null || value === undefined || value === "") return;
 		const row = document.createElement("div");
 		row.className = "martin-intel-line";
 		const name = document.createElement("span");
 		name.textContent = label;
-		if (options.modeKey) {
-			const icon = createModeIcon(options.modeKey);
-			if (icon) {
-				name.prepend(icon);
-				name.style.color = options.modeColor || "";
-				name.style.fontWeight = "600";
-			}
-		}
-		if (options.labelColor) {
-			name.style.color = options.labelColor;
-		}
 		const text = document.createElement("span");
 		text.textContent = value;
-		if (options.highlightValue)
-			text.classList.add("martin-intel-highlight");
 		row.append(name, text);
 		parent.appendChild(row);
 	}
 
-	function addRatingLine(parent, label, current, peak, options = {}) {
+	function addRatingLine(parent, label, current, peak) {
 		const row = document.createElement("div");
 		row.className = "martin-intel-line";
 		const name = document.createElement("span");
 		name.textContent = label;
-		if (options.modeKey) {
-			const icon = createModeIcon(options.modeKey);
-			if (icon) {
-				name.prepend(icon);
-				name.style.color = options.modeColor || "";
-				name.style.fontWeight = "600";
-			}
-		}
 		const values = document.createElement("span");
 		values.className = "martin-intel-rating-values";
 		const curMissing = !Number.isFinite(current) || current < 0;
@@ -466,7 +425,7 @@ const CLOCK_TEXT_SELECTORS = {
 			currentEl.textContent = displayValue(current);
 			const divider = document.createElement("span");
 			divider.textContent = "/";
-			divider.style.color = "#777c89";
+			divider.className = "martin-intel-highlight";
 			const peakEl = document.createElement("span");
 			peakEl.className = "martin-intel-highlight";
 			peakEl.textContent = displayValue(peak);
@@ -628,11 +587,7 @@ const CLOCK_TEXT_SELECTORS = {
 			const category = stats?.[key];
 			const current = category?.last?.rating;
 			const peak = category?.best?.rating;
-			const mode = GAME_MODES[key];
-			addRatingLine(ratingSection, label, current, peak, {
-				modeKey: key,
-				modeColor: mode.color,
-			});
+			addRatingLine(ratingSection, label, current, peak);
 		}
 
 		const detailSection = appendSection(
@@ -659,15 +614,10 @@ const CLOCK_TEXT_SELECTORS = {
 					: null;
 			const allMissing =
 				wins === null && losses === null && draws === null;
-			const mode = GAME_MODES[key];
 			const row = document.createElement("div");
 			row.className = "martin-intel-line";
 			const name = document.createElement("span");
-			const icon = createModeIcon(key);
-			if (icon) name.append(icon);
-			name.append(label);
-			name.style.color = mode.color;
-			name.style.fontWeight = "600";
+			name.textContent = label;
 			const values = document.createElement("span");
 			values.className = "martin-intel-record";
 			if (allMissing) {
@@ -722,9 +672,7 @@ const CLOCK_TEXT_SELECTORS = {
 			}
 		}
 		const joined = formatTimestamp(profile?.joined);
-		addIntelLine(accountSection, "Created", joined, {
-			labelColor: "#78AEE0",
-		});
+		addIntelLine(accountSection, "Created", joined);
 		if (Number.isFinite(profile?.joined) && profile.joined > 0) {
 			const ageDays = Math.floor(
 				(Date.now() - profile.joined * 1000) / 86400000,
@@ -734,7 +682,6 @@ const CLOCK_TEXT_SELECTORS = {
 					accountSection,
 					"Account age",
 					`${ageDays} days`,
-					{ labelColor: "#E5B86A" },
 				);
 		}
 		addIntelLine(

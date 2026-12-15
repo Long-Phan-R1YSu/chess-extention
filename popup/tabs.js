@@ -15,6 +15,7 @@
     });
     const content = document.getElementById('tab-content');
     if (content) content.scrollTop = 0;
+    window.scrollTo(0, 0);
     if (focus) tab.focus();
   }
   // Restore last visited section in this browser popup.

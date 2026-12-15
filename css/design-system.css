@@ -1,29 +1,64 @@
-/* Shared by the popup and content UI. Only prefixed tokens live on the page root. */
+/* Extension colors. Chess.com keeps its own color scheme. */
 :root {
-	--cm-bg: #111111;
-	--cm-surface: #181818;
-	--cm-raised: #212121;
-	--cm-hover: #252525;
-	--cm-border: #2c2c2c;
-	--cm-control-border: #414141;
-	--cm-text: #ededed;
-	--cm-secondary: #a6a6a6;
-	--cm-muted: #969696;
-	--cm-accent: #b6cc9a;
-	--cm-accent-hover: #c8deb0;
-	--cm-accent-ink: #1d2515;
-	--cm-accent-soft: #262d20;
-	--cm-accent-border: #606d50;
-	--cm-danger: #e6a3a3;
-	--cm-danger-soft: #302222;
-	--cm-capture: #adc3da;
-	--cm-warning: #ddbd91;
-	--cm-warning-soft: #2e271f;
+	--cm-bg: #1a1b1e;
+	--cm-surface: #212225;
+	--cm-raised: #292a2e;
+	--cm-hover: #34363a;
+	--cm-border: #3d3f44;
+	--cm-control-border: #70747c;
+	--cm-text: #f1f2f4;
+	--cm-secondary: #bec1c7;
+	--cm-muted: #a5a9b1;
+	--cm-accent: #abc9ff;
+	--cm-accent-hover: #d3e3ff;
+	--cm-accent-soft: #293a56;
+	--cm-accent-border: #5577aa;
+	--cm-action: #3063bd;
+	--cm-action-hover: #2555a6;
+	--cm-danger: #ffaab0;
+	--cm-danger-soft: #432a2d;
+	--cm-capture: #a2cfff;
+	--cm-warning: #ffd099;
+	--cm-warning-high: #ffb279;
 	--cm-radius-control: 4px;
-	--cm-radius-panel: 8px;
-	--cm-shadow: 0 3px 12px rgb(0 0 0 / 20%);
+	--cm-radius-panel: 6px;
 	--cm-font: system-ui, "Segoe UI", sans-serif;
-	--cm-motion: 140ms ease;
+	--cm-motion: 100ms ease;
+}
+
+.cm-popup {
+	--cm-bg: #1b1c23;
+	--cm-surface: #23252e;
+	--cm-raised: #282b35;
+	--cm-hover: #303440;
+	--cm-border: #393d4a;
+	--cm-control-border: #818899;
+	--cm-text: #eff0f5;
+	--cm-secondary: #b2b7c5;
+	--cm-accent: #bbb5ff;
+	--cm-accent-soft: #322d4e;
+	--cm-accent-border: #49416b;
+	--cm-action: #635bdb;
+	--cm-action-hover: #554bc7;
+	--cm-radius-control: 8px;
+	--cm-radius-panel: 10px;
+	--cm-motion: 150ms ease-out;
+}
+
+@media (prefers-color-scheme: light) {
+	.cm-popup {
+		--cm-bg: #f8f9fb;
+		--cm-surface: #fff;
+		--cm-raised: #f0f2f6;
+		--cm-hover: #eaecf3;
+		--cm-border: #e5e7eb;
+		--cm-text: #20242c;
+		--cm-secondary: #656c79;
+		--cm-accent: #5b53ca;
+		--cm-accent-soft: #eeecfc;
+		--cm-accent-border: #d9d5f6;
+		--cm-danger: #a32636;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
